@@ -2,28 +2,27 @@
 
 [ext_resource type="Script" uid="uid://cb84ujsn7ty6d" path="res://Player.gd" id="1_whk2q"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdufl"]
-size = Vector2(128, 648)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_whk2q"]
-size = Vector2(128, 648)
-
-[node name="Player" type="Node3D" unique_id=897835171 node_paths=PackedStringArray("left_area", "right_area")]
+[node name="Player" type="Node3D" unique_id=897835171 node_paths=PackedStringArray("player_camera", "left_area", "right_area")]
 script = ExtResource("1_whk2q")
-left_area = NodePath("LeftCorner")
-right_area = NodePath("RightCorner")
+player_camera = NodePath("Camera3D")
+left_area = NodePath("CanvasLayer/LeftArea")
+right_area = NodePath("CanvasLayer/RightArea")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=487079071]
 current = true
+fov = 90.0
 
-[node name="LeftCorner" type="Area2D" parent="." unique_id=500748555]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1683076996]
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="LeftCorner" unique_id=2115491440]
-position = Vector2(64, 324)
-shape = SubResource("RectangleShape2D_fdufl")
+[node name="LeftArea" type="ColorRect" parent="CanvasLayer" unique_id=1674734131]
+offset_right = 64.0
+offset_bottom = 648.0
+mouse_filter = 1
+color = Color(1, 1, 1, 0)
 
-[node name="RightCorner" type="Area2D" parent="." unique_id=442589277]
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="RightCorner" unique_id=235509889]
-position = Vector2(1088, 324)
-shape = SubResource("RectangleShape2D_whk2q")
+[node name="RightArea" type="ColorRect" parent="CanvasLayer" unique_id=1690603086]
+offset_left = 1088.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 1
+color = Color(1, 1, 1, 0)
