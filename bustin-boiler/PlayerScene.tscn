@@ -2,7 +2,28 @@
 
 [ext_resource type="Script" uid="uid://cb84ujsn7ty6d" path="res://Player.gd" id="1_whk2q"]
 
-[node name="Player" type="Node3D" unique_id=897835171]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdufl"]
+size = Vector2(128, 648)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_whk2q"]
+size = Vector2(128, 648)
+
+[node name="Player" type="Node3D" unique_id=897835171 node_paths=PackedStringArray("left_area", "right_area")]
 script = ExtResource("1_whk2q")
+left_area = NodePath("LeftCorner")
+right_area = NodePath("RightCorner")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=487079071]
+current = true
+
+[node name="LeftCorner" type="Area2D" parent="." unique_id=500748555]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="LeftCorner" unique_id=2115491440]
+position = Vector2(64, 324)
+shape = SubResource("RectangleShape2D_fdufl")
+
+[node name="RightCorner" type="Area2D" parent="." unique_id=442589277]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RightCorner" unique_id=235509889]
+position = Vector2(1088, 324)
+shape = SubResource("RectangleShape2D_whk2q")
