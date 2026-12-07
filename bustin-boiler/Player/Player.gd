@@ -16,6 +16,7 @@ extends Node3D
 var scroll_dir: float = 0.0
 var current_index: int = 0
 var is_rotating: bool = false
+var rotation_locked: bool = false
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
@@ -25,8 +26,13 @@ func _ready() -> void:
 	for area: ColorRect in [left_area, right_area]:
 		area.mouse_entered.connect(_manage_camera_dir.bind(area, true))
 		area.mouse_exited.connect(_manage_camera_dir.bind(area, false))
+	
+	SignalBus.lock_camera.connect(func(locking: bool): rotation_locked = locking)
 
 func _manage_camera_dir(area: ColorRect, entered_area: bool) -> void:
+	if rotation_locked:
+		return
+	
 	if entered_area:
 		if area == left_area:
 			scroll_dir = 1.0
