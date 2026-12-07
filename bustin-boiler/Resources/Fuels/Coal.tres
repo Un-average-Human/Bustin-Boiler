@@ -6,7 +6,7 @@
 script = ExtResource("1_d4yb1")
 fuel_name = "Coal"
 cost = 3.0
-base_heat = 15.0
+base_heat = 35.0
 pressure_bonus = 1.0
 bonus_pressure_multi = 0.1
 metadata/_custom_type_script = "uid://bciobaql15b13"

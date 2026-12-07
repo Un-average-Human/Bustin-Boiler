@@ -29,6 +29,10 @@ func _ready() -> void:
 	
 	SignalBus.lock_camera.connect(func(locking: bool): rotation_locked = locking)
 
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_key_pressed(KEY_ESCAPE) and Input.mouse_mode == Input.MOUSE_MODE_CONFINED:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
 func _manage_camera_dir(area: ColorRect, entered_area: bool) -> void:
 	if rotation_locked:
 		return

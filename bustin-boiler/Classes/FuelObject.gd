@@ -1,6 +1,9 @@
 extends RigidBody3D
-class_name GrabbableObject
+class_name FuelObject
 
+@export var fuel_data: FuelInput
+
+var consumed: bool = false
 var grabbed: bool = false
 var camera: Camera3D
 var base_height: float
@@ -23,7 +26,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		linear_velocity = Vector3.ZERO
 
 func _physics_process(delta: float) -> void:
-	if not grabbed:
+	if not grabbed or consumed:
 		return
 	
 	var mouse_pos = get_viewport().get_mouse_position()

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dbyy2e7uk3g1c"]
 
-[ext_resource type="Script" uid="uid://crm74jescurhx" path="res://Fuels/GrabbableObject.gd" id="1_mi4i8"]
+[ext_resource type="Script" uid="uid://crm74jescurhx" path="res://Classes/FuelObject.gd" id="1_mi4i8"]
+[ext_resource type="Resource" uid="uid://dyghx0ab6lftg" path="res://Resources/Fuels/Timber.tres" id="2_m8ilk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_afa4n"]
 size = Vector3(0.25, 0.25, 0.25)
@@ -9,8 +10,8 @@ size = Vector3(0.25, 0.25, 0.25)
 size = Vector3(0.25, 0.25, 0.25)
 
 [node name="Fuel" type="RigidBody3D" unique_id=1578380274]
-collision_layer = 2
 script = ExtResource("1_mi4i8")
+fuel_data = ExtResource("2_m8ilk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1376948541]
 shape = SubResource("BoxShape3D_afa4n")

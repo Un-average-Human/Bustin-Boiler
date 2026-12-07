@@ -6,6 +6,7 @@ class_name Lever
 @export var max_rotation: float = 70.0
 @export var smoothing: float = 12.0
 
+var has_been_pulled: bool = false
 var is_dragging: bool = false
 var target_rotation: float = 0.0
 var current_speed: float = 0.0
@@ -26,3 +27,10 @@ func _process(delta: float) -> void:
 	var target_speed := (target_rotation - visuals_pivot.rotation_degrees.x) * smoothing
 	current_speed = lerpf(current_speed, target_speed, delta * smoothing)
 	visuals_pivot.rotation_degrees.x += current_speed * delta
+	
+	if visuals_pivot.rotation_degrees.x >= max_rotation - 2.0 and not has_been_pulled:
+		has_been_pulled = true
+		SignalBus.lever_pulled.emit()
+		
+	elif visuals_pivot.rotation_degrees.x < max_rotation * 0.5:
+		has_been_pulled = false
