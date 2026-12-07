@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dbyy2e7uk3g1c"]
+
+[ext_resource type="Script" uid="uid://crm74jescurhx" path="res://Fuels/GrabbableObject.gd" id="1_mi4i8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_afa4n"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mi4i8"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[node name="Fuel" type="RigidBody3D" unique_id=1578380274]
+collision_layer = 2
+script = ExtResource("1_mi4i8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1376948541]
+shape = SubResource("BoxShape3D_afa4n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=1876185606]
+mesh = SubResource("BoxMesh_mi4i8")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

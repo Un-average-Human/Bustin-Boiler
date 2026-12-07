@@ -1,20 +1,26 @@
 extends Node3D
 
+@export_group("Camera")
+@export_subgroup("Main Camera")
 @export var player_camera: Camera3D
-@export var sensitivity: float = 2
-@export var angles: Array[int] = [-70, 0, 70]
-@export var tween_duration: float = 0.75
-@export var rotation_delay: float = 1.0
+@export var angles: Array[int] = [-70, 0, 70, 140]
 
+@export_subgroup("Visuals")
+@export var tween_duration: float = 0.5
+@export var rotation_delay: float = 0.75
+
+@export_group("Controls")
 @export var left_area: ColorRect
 @export var right_area: ColorRect
 
 var scroll_dir: float = 0.0
-var current_index: int = 1
+var current_index: int = 0
 var is_rotating: bool = false
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
+	
+	current_index = angles.find(0)
 	
 	for area: ColorRect in [left_area, right_area]:
 		area.mouse_entered.connect(_manage_camera_dir.bind(area, true))

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://6s630kscoagf"]
 
-[ext_resource type="Script" uid="uid://cb84ujsn7ty6d" path="res://Player.gd" id="1_whk2q"]
+[ext_resource type="Script" uid="uid://cb84ujsn7ty6d" path="res://Player/Player.gd" id="1_whk2q"]
 
 [node name="Player" type="Node3D" unique_id=897835171 node_paths=PackedStringArray("player_camera", "left_area", "right_area")]
 script = ExtResource("1_whk2q")
@@ -16,14 +16,14 @@ fov = 90.0
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1683076996]
 
 [node name="LeftArea" type="ColorRect" parent="CanvasLayer" unique_id=1674734131]
-offset_right = 8.0
+offset_right = 64.0
 offset_bottom = 648.0
 mouse_filter = 1
-color = Color(1, 1, 1, 0)
+color = Color(1, 1, 1, 0.5254902)
 
 [node name="RightArea" type="ColorRect" parent="CanvasLayer" unique_id=1690603086]
-offset_left = 1144.0
+offset_left = 1088.0
 offset_right = 1152.0
 offset_bottom = 648.0
 mouse_filter = 1
-color = Color(1, 1, 1, 0)
+color = Color(1, 1, 1, 0.5254902)

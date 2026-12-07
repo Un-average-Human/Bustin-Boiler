@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FuelInput" format=3 uid="uid://dyghx0ab6lftg"]
+
+[ext_resource type="Script" uid="uid://bciobaql15b13" path="res://Classes/FuelClass.gd" id="1_xvoih"]
+
+[resource]
+script = ExtResource("1_xvoih")
+fuel_name = "Timber"
+cost = 1.0
+base_heat = 10.0
+metadata/_custom_type_script = "uid://bciobaql15b13"
