@@ -3,6 +3,8 @@ class_name Boiler
 
 @export var target_steam: int = 200
 @export var target_multiplier: float = 2.0
+
+@export var release_valve: Valve
 @export var max_ignitions: int = 3
 
 var current_steam: int = 0

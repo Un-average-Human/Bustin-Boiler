@@ -6,8 +6,8 @@ extends Node3D
 @export var angles: Array[int] = [-70, 0, 70, 140]
 
 @export_subgroup("Visuals")
-@export var tween_duration: float = 0.5
-@export var rotation_delay: float = 0.75
+@export var tween_duration: float = 0.4
+@export var rotation_delay: float = 0.4
 
 @export_group("Controls")
 @export var left_area: ColorRect

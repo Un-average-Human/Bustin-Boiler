@@ -5,15 +5,16 @@ class_name WaterTank
 
 @export var max_water: float = 100
 @export var fill_time: float = 5
-@export var drain_time: float = 8
+@export var drain_time: float = 12
 
-@export var min_boost_percentage: float = 0.25
-@export var max_pressure_multi: float = 1.75
+@export var min_boost_percentage: float = 0.5
+@export var max_pressure_multi: float = 1.25
 
 var fill_rate: float
 var drain_rate: float
 var filling: bool = false
 var draining: bool = false
+var manual_draining: bool = false
 
 var current_water: float = 0.0
 var water_percent: float
@@ -30,13 +31,17 @@ func _ready() -> void:
 	_update_water()
 	
 	water_valve.valve_toggled.connect(
-		func(active: bool):
-			filling = active)
+		func(active: bool, is_draining: bool):
+			if active:
+				filling = not is_draining
+				manual_draining = is_draining
+			else:
+				filling = false
+				manual_draining = false
+	)
 
 func _furnace_ignited(_heat: float, _pressure: float, duration: float, _combo_name: String) -> void:
 	draining = true
-	await get_tree().create_timer(duration).timeout
-	draining = false
 
 func _update_water():
 	water_percent = current_water / max_water
@@ -46,7 +51,7 @@ func _update_water():
 		var base_pressure_multi: float = remap(water_percent, \
 		min_boost_percentage, 1.0, max_pressure_multi, 1.0)
 		
-		pressure_multi = clamp(base_pressure_multi, 1.0, 1.75)
+		pressure_multi = clamp(base_pressure_multi, 1.0, max_pressure_multi)
 	SignalBus.update_water_multi.emit(pressure_multi)
 	
 	$Label2.text = "Current water: %s \nPressure multi: %s \nFilling: %s" % \
@@ -60,8 +65,10 @@ func _consume_water(amount: float) -> void:
 func _physics_process(delta: float) -> void:
 	if filling:
 		current_water = clamp(current_water + fill_rate * delta, 0.0, max_water)
-		_update_water()
+	
+	if manual_draining:
+		current_water = clamp(current_water - fill_rate * delta, 0.0, max_water)
 	
 	if draining:
 		current_water = clamp(current_water - drain_rate * delta, 0.0, max_water)
-		_update_water()
+	_update_water()

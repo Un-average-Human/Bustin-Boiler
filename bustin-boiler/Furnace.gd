@@ -2,7 +2,6 @@ extends StaticBody3D
 class_name Furnace
 
 @export var consume_area: Area3D
-
 @export var target_point: Marker3D
 @export var tween_duration: float = 0.5
 
@@ -14,15 +13,13 @@ var fuels_loading: int = 0
 
 var heat: float
 var pressure: float
-
 var burning: bool = false
-var burn_timer: float = 0.0
 
 func _ready() -> void:
 	SignalBus.lever_pulled.connect(_ignite_furnace)
 	consume_area.body_entered.connect(_fuel_intake)
 
-func _fuel_intake(fuel: Node3D):
+func _fuel_intake(fuel: Node3D) -> void:
 	if burning:
 		return
 	
@@ -41,8 +38,8 @@ func _fuel_intake(fuel: Node3D):
 		SignalBus.furnace_ready.emit(!loaded_fuels.is_empty())
 		fuel.queue_free()
 
-func _ignite_furnace():
-	if loaded_fuels.is_empty():
+func _ignite_furnace() -> void:
+	if loaded_fuels.is_empty() or burning:
 		return
 	
 	heat = _get_combo().heat
@@ -55,7 +52,7 @@ func _ignite_furnace():
 		total_duration += fuel.burn_duration
 	total_duration /= loaded_fuels.size()
 	
-	$Label.text = "Combo Name: %s \nHeat: %s \nPressure: %s \n Fuel count: %s \n" % \
+	$Label.text = "Combo Name: %s \nHeat: %.1f \nPressure: %.2f \nFuel count: %d" % \
 	[_get_combo().name, heat, pressure, loaded_fuels.size()]
 	
 	SignalBus.furnace_ignited.emit(heat, pressure, total_duration, _get_combo().name)
@@ -69,21 +66,27 @@ func _ignite_furnace():
 
 func _get_combo() -> Dictionary:
 	var best: int = 0
+	var total_heat: float = 0.0
+	
 	for fuel in loaded_fuels:
+		total_heat += fuel.base_heat
 		var count: int = loaded_fuels.count(fuel)
 		if count > best:
 			best = count
+			
 	if loaded_fuels.size() > 1:
 		match best:
 			3:
-				return {"name": "OVERLOAD", "heat": 25.0, "pressure": 1.75}
+				return {"name": "OVERLOAD", "heat": total_heat * 1.75, "pressure": 1.15}
 			2:
-				return {"name": "Hot Burn", "heat": 15, "pressure": 1.25}
+				return {"name": "Hot Burn", "heat": total_heat * 1.5, "pressure": 1.05}
 			_:
-				return {"name": "Mixed", "heat": 7.5, "pressure": 1.0}
+				return {"name": "Mixed", "heat": total_heat * 1.25, "pressure": 1.0}
 	else:
-		return {"name": "Lazy Flame", "heat": 5.0, "pressure": 1.0}
+		return {"name": "Lazy Flame", "heat": total_heat * 1.0, "pressure": 1.0}
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
+	if burning:
+		return
 	for body in consume_area.get_overlapping_bodies():
 		_fuel_intake(body)

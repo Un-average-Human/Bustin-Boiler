@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bg61ifcy6jtwh"]
 
 [ext_resource type="Script" uid="uid://b0cw5opauntbt" path="res://Boiler.gd" id="1_2hbcx"]
+[ext_resource type="PackedScene" uid="uid://c1j17672bv1p5" path="res://Valve.tscn" id="2_qxxmk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eu7l1"]
 radius = 0.7006836
@@ -23,6 +24,20 @@ radius = 0.7
 radial_segments = 32
 rings = 16
 
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Boiler" unique_id=373454987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0.1)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Boiler/CSGCombiner3D" unique_id=1699780860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+radius = 0.7
+height = 1.75
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Boiler/CSGCombiner3D" unique_id=186846290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0.4)
+operation = 1
+size = Vector3(0.8, 0.5, 0.8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484889538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12514639, 0)
 shape = SubResource("CapsuleShape3D_eu7l1")
@@ -31,3 +46,6 @@ shape = SubResource("CapsuleShape3D_eu7l1")
 offset_left = 590.0
 offset_right = 816.0
 offset_bottom = 111.0
+
+[node name="Valve" parent="." unique_id=290308660 instance=ExtResource("2_qxxmk")]
+transform = Transform3D(-7.5497894e-08, -1, -1.509958e-07, -1, 7.54979e-08, -4.371138e-08, 4.3711392e-08, 1.509958e-07, -1, 5.3177278e-08, -0.12468973, 0.84124416)
