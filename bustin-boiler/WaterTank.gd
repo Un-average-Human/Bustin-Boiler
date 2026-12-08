@@ -36,9 +36,10 @@ func _update_water():
 		min_boost_percentage, 1.0, max_pressure_multi, 1.0)
 		
 		pressure_multi = clamp(base_pressure_multi, 1.0, 1.75)
-	print(current_water)
+	SignalBus.update_water_multi.emit(pressure_multi)
+	
 	$Label2.text = "Current water: %s \nPressure multi: %s \nFilling: %s" % \
-	[roundi(current_water), snappedf(pressure_multi, 0.00), filling]
+	[roundi(current_water), snappedf(pressure_multi, 0.01), filling]
 
 func _consume_water(amount: float) -> void:
 	current_water = clamp(current_water - amount, 0.0, max_water)

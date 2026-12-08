@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SignalBus="*uid://bhh3blogyy0om"
+Globals="*uid://jo88qve6itjw"
 
 [editor_plugins]
 

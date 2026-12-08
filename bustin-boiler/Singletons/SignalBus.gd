@@ -8,3 +8,4 @@ signal update_ignitions(stokes_remaining: int)
 signal furnace_ready(has_fuel: bool)
 
 signal consume_water(amount: float)
+signal update_water_multi(multi: float)
