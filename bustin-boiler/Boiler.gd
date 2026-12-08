@@ -16,12 +16,15 @@ func _ready() -> void:
 	SignalBus.update_water_multi.connect(func(multi: float): water_multi = multi)
 	SignalBus.update_ignitions.emit(ignitions_left)
 
-func _start_boiler(heat: float, pressure: float, combo_name: String):
+func _start_boiler(heat: float, pressure: float, duration: float, combo_name: String):
+	print("boiler started")
 	ignitions_left -= 1
 	SignalBus.update_ignitions.emit(ignitions_left)
 	
 	var total_steam: int = roundi(heat * (pressure * water_multi))
 	current_steam += total_steam
+	
+	print(total_steam)
 	
 	if current_steam >= target_steam:
 		_advance_round()

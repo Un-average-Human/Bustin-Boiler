@@ -5,12 +5,15 @@ class_name WaterTank
 
 @export var max_water: float = 100
 @export var fill_time: float = 5
+@export var drain_time: float = 8
 
 @export var min_boost_percentage: float = 0.25
 @export var max_pressure_multi: float = 1.75
 
 var fill_rate: float
+var drain_rate: float
 var filling: bool = false
+var draining: bool = false
 
 var current_water: float = 0.0
 var water_percent: float
@@ -18,14 +21,22 @@ var pressure_multi: float
 
 func _ready() -> void:
 	SignalBus.consume_water.connect(_consume_water)
+	SignalBus.furnace_ignited.connect(_furnace_ignited)
 	
 	fill_rate = max_water / fill_time
+	drain_rate = max_water / drain_time
+	
 	current_water = max_water
 	_update_water()
 	
 	water_valve.valve_toggled.connect(
 		func(active: bool):
 			filling = active)
+
+func _furnace_ignited(_heat: float, _pressure: float, duration: float, _combo_name: String) -> void:
+	draining = true
+	await get_tree().create_timer(duration).timeout
+	draining = false
 
 func _update_water():
 	water_percent = current_water / max_water
@@ -49,4 +60,8 @@ func _consume_water(amount: float) -> void:
 func _physics_process(delta: float) -> void:
 	if filling:
 		current_water = clamp(current_water + fill_rate * delta, 0.0, max_water)
+		_update_water()
+	
+	if draining:
+		current_water = clamp(current_water - drain_rate * delta, 0.0, max_water)
 		_update_water()

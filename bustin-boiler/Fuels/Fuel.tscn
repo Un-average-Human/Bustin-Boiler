@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dbyy2e7uk3g1c"]
 
-[ext_resource type="Script" uid="uid://crm74jescurhx" path="res://Classes/FuelObject.gd" id="1_mi4i8"]
-[ext_resource type="Resource" uid="uid://dyghx0ab6lftg" path="res://Resources/Fuels/Timber.tres" id="2_m8ilk"]
+[ext_resource type="Script" uid="uid://crm74jescurhx" path="res://Fuels/Scripts/FuelObject.gd" id="1_mi4i8"]
+[ext_resource type="Resource" uid="uid://dyghx0ab6lftg" path="res://Fuels/Resources/Timber.tres" id="2_m8ilk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_afa4n"]
 size = Vector3(0.25, 0.25, 0.25)
