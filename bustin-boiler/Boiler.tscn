@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bg61ifcy6jtwh"]
+
+[ext_resource type="Script" uid="uid://b0cw5opauntbt" path="res://Boiler.gd" id="1_2hbcx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eu7l1"]
+radius = 0.7006836
+height = 3.1483397
+
+[node name="Boiler" type="StaticBody3D" unique_id=632263499]
+script = ExtResource("1_2hbcx")
+
+[node name="Boiler" type="CSGCombiner3D" parent="." unique_id=1062189374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Boiler" unique_id=1624346675]
+radius = 0.7
+height = 1.75
+sides = 32
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Boiler" unique_id=637714912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+radius = 0.7
+radial_segments = 32
+rings = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484889538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12514639, 0)
+shape = SubResource("CapsuleShape3D_eu7l1")

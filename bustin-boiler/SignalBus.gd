@@ -2,3 +2,7 @@ extends Node
 
 signal lock_camera(locking: bool)
 signal lever_pulled
+signal furnace_ignited(heat: float, pressure: float, combo_name: String)
+
+signal update_ignitions(stokes_remaining: int)
+signal furnace_ready(has_fuel: bool)
