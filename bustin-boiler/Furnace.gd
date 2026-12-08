@@ -7,6 +7,7 @@ class_name Furnace
 @export var tween_duration: float = 0.5
 
 @export var max_fuels: int = 3
+@export var water_consumed: float = 40.0
 
 var loaded_fuels: Array[FuelInput] = []
 var fuels_loading: int = 0
@@ -45,10 +46,13 @@ func _ignite_furnace():
 		heat += fuel.base_heat
 		pressure = (pressure + fuel.pressure_bonus) * fuel.total_multi
 	
-	$Label.text = "Combo Name: %s \nHeat: %s \nPressure: %s" % [_get_combo().name, heat, pressure]
+	$Label.text = "Combo Name: %s \nHeat: %s \nPressure: %s \n Fuel count: %s \n" % \
+	[_get_combo().name, heat, pressure, loaded_fuels.size()]
+	
 	SignalBus.furnace_ignited.emit(heat, pressure, _get_combo().name)
 	loaded_fuels.clear()
 	SignalBus.furnace_ready.emit(false)
+	SignalBus.consume_water.emit(water_consumed)
 
 func _get_combo() -> Dictionary:
 	var best: int = 0

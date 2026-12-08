@@ -107,11 +107,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87714314, -1.2, 1.6540272)
 [node name="Furnace" parent="Interactables" unique_id=610905850 instance=ExtResource("5_eu7l1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1000001, -0.7, 0.6)
 
-[node name="IgnitionLever" parent="Interactables" unique_id=1890782259 instance=ExtResource("1_2dftf")]
-transform = Transform3D(0.0028636376, 0.0019257771, 0.99999404, -0.011412611, 0.99993306, -0.0018929782, -0.9999308, -0.011407122, 0.002885424, -2, -0.1, -0.5)
+[node name="WaterTank" parent="Interactables" unique_id=1271667483 instance=ExtResource("7_wygdx")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 2.1, -0.40000004, 0)
 
-[node name="Boiler" parent="." unique_id=632263499 instance=ExtResource("6_p1v5b")]
+[node name="Boiler" parent="Interactables" unique_id=632263499 instance=ExtResource("6_p1v5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -1.7)
 
-[node name="WaterTank" parent="." unique_id=1271667483 instance=ExtResource("7_wygdx")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 2.1, -0.40000004, 0)
+[node name="IgnitionLever" parent="Interactables" unique_id=1890782259 instance=ExtResource("1_2dftf")]
+transform = Transform3D(0.0028636376, 0.0019257771, 0.99999404, -0.011412611, 0.99993306, -0.0018929782, -0.9999308, -0.011407122, 0.002885424, -2, -0.1, -0.5)

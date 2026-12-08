@@ -26,3 +26,8 @@ rings = 16
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484889538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12514639, 0)
 shape = SubResource("CapsuleShape3D_eu7l1")
+
+[node name="Label3" type="Label" parent="." unique_id=1312468768]
+offset_left = 590.0
+offset_right = 816.0
+offset_bottom = 111.0

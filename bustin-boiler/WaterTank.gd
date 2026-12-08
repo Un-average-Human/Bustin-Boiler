@@ -6,13 +6,46 @@ class_name WaterTank
 @export var max_water: float = 100
 @export var fill_time: float = 5
 
+@export var min_boost_percentage: float = 0.25
+@export var max_pressure_multi: float = 1.75
+
 var fill_rate: float
 var filling: bool = false
 
+var current_water: float = 0.0
+var water_percent: float
+var pressure_multi: float
+
 func _ready() -> void:
-	water_valve.valve_toggled
+	SignalBus.consume_water.connect(_consume_water)
+	
+	fill_rate = max_water / fill_time
+	current_water = max_water
+	_update_water()
+	
+	water_valve.valve_toggled.connect(
+		func(active: bool):
+			filling = active)
 
+func _update_water():
+	water_percent = current_water / max_water
+	if current_water <= 0.0:
+		pressure_multi = 0.0
+	else:
+		var base_pressure_multi: float = remap(water_percent, \
+		min_boost_percentage, 1.0, max_pressure_multi, 1.0)
+		
+		pressure_multi = clamp(base_pressure_multi, 1.0, 1.75)
+	print(current_water)
+	$Label2.text = "Current water: %s \nPressure multi: %s \nFilling: %s" % \
+	[roundi(current_water), snappedf(pressure_multi, 0.00), filling]
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _consume_water(amount: float) -> void:
+	current_water = clamp(current_water - amount, 0.0, max_water)
+	if not filling:
+		_update_water()
+
+func _physics_process(delta: float) -> void:
+	if filling:
+		current_water = clamp(current_water + fill_rate * delta, 0.0, max_water)
+		_update_water()

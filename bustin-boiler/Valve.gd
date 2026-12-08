@@ -20,8 +20,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		grabbed = false
 
 func _process(delta: float) -> void:
-	var target_speed := max_spin_speed if grabbed else 0.0
-	current_speed = lerpf(current_speed, target_speed, delta * smoothing)
+	current_speed = max_spin_speed if grabbed else 0.0
+	#current_speed = lerpf(current_speed, target_speed, delta * smoothing)
 	
 	if current_speed > 0.5:
 		valve_mesh.rotation_degrees.z -= current_speed * delta
