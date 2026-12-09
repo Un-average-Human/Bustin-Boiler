@@ -4,7 +4,7 @@ class_name Furnace
 @export_group("Fuels")
 @export var consume_area: Area3D
 @export var max_fuels: int = 3
-@export var water_consumed: float = 15.0
+@export var water_consumed: float = 30.0
 
 @export_group("Animation")
 @export var target_point: Marker3D
