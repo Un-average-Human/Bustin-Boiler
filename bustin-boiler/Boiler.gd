@@ -27,7 +27,7 @@ class_name Boiler
 ##Multiplier for when BAR is above 10 and below 11
 @export var bar_multiplier: float = 4.5
 ##Multiplier for when there is not water in the tank.
-@export var low_water_multi: float = 5.0
+@export var low_water_multi: float = 2.0
 
 var current_steam: float = 0.0
 var current_round: int = 1
