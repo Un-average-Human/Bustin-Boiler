@@ -7,8 +7,9 @@
 radius = 0.7006836
 height = 3.1483397
 
-[node name="Boiler" type="StaticBody3D" unique_id=632263499]
+[node name="Boiler" type="StaticBody3D" unique_id=632263499 node_paths=PackedStringArray("release_valve")]
 script = ExtResource("1_2hbcx")
+release_valve = NodePath("Valve")
 
 [node name="Boiler" type="CSGCombiner3D" parent="." unique_id=1062189374]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
