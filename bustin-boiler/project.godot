@@ -19,6 +19,13 @@ config/icon="res://icon.svg"
 
 SignalBus="*uid://bhh3blogyy0om"
 Globals="*uid://jo88qve6itjw"
+RoundManager="*uid://dobfv54tsmmtr"
+
+[display]
+
+window/size/mode=2
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [editor_plugins]
 

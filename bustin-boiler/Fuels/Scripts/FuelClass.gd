@@ -13,11 +13,10 @@ const STATE_MULTIPLIER: Dictionary[FuelState, float] = {
 @export var description: String
 
 @export var state: FuelState
-@export var cost: float
+@export var price: float
 @export var burn_duration: float
 
 @export var base_heat: float
-@export var pressure_bonus: float
 @export var bonus_pressure_multi: float
 
 var total_multi: float:

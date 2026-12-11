@@ -5,7 +5,8 @@
 [resource]
 script = ExtResource("1_xv75n")
 fuel_name = "Coal"
-cost = 3.0
+description = "Coal is the best solid fuel available for purchase. It has a longer duration, higher base heat and a slightly higher multiplier."
+price = 5.0
 burn_duration = 30.0
 base_heat = 45.0
 pressure_bonus = 1.0

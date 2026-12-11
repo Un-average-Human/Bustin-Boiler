@@ -15,14 +15,18 @@ current = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1683076996]
 
 [node name="LeftArea" type="ColorRect" parent="CanvasLayer" unique_id=1674734131]
-offset_right = 64.0
-offset_bottom = 648.0
+anchors_preset = -1
+anchor_right = 0.055555556
+anchor_bottom = 1.0
 mouse_filter = 1
 color = Color(1, 1, 1, 0.5254902)
+metadata/_edit_use_anchors_ = true
 
 [node name="RightArea" type="ColorRect" parent="CanvasLayer" unique_id=1690603086]
-offset_left = 1088.0
-offset_right = 1152.0
-offset_bottom = 648.0
+anchors_preset = -1
+anchor_left = 0.9444444
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 1
 color = Color(1, 1, 1, 0.5254902)
+metadata/_edit_use_anchors_ = true

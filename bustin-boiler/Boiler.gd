@@ -90,7 +90,7 @@ func _advance_round() -> void:
 	active_heat = base_heat
 	active_pressure = base_pressure
 	
-	#SignalBus.round_completed.emit(current_round)
+	SignalBus.round_cleared.emit()
 
 func start_next_round() -> void:
 	current_round += 1

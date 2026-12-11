@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://c06ndi5o2j2mp"]
 
 [ext_resource type="Theme" uid="uid://cujk2tw7bgofk" path="res://Assets/OrderPaper.tres" id="1_hh2l5"]
-[ext_resource type="PackedScene" uid="uid://c3uy76vf1pwex" path="res://Assets/FuelButton.tscn" id="1_ra3jl"]
-[ext_resource type="Shader" uid="uid://c5m1g6lub7ka4" path="res://Assets/PaperShop.gdshader" id="2_r78mr"]
+[ext_resource type="Shader" uid="uid://c5m1g6lub7ka4" path="res://PaperShop.gdshader" id="2_r78mr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1o7yt"]
 shader = ExtResource("2_r78mr")
@@ -27,18 +26,17 @@ noise = SubResource("FastNoiseLite_tm4wy")
 color_ramp = SubResource("Gradient_ocrq0")
 
 [sub_resource type="LabelSettings" id="LabelSettings_hh2l5"]
-font_size = 45
-font_color = Color(1, 0, 0, 1)
+font_size = 30
+font_color = Color(0.72156864, 0.16078432, 0.14117648, 1)
 
 [node name="Paper" type="PanelContainer" unique_id=50809075]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -21.0
-offset_right = -234.0
-offset_bottom = 729.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -520.0
+offset_right = 520.0
+offset_bottom = 1279.0
 grow_horizontal = 2
-grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("1_hh2l5")
@@ -58,7 +56,6 @@ theme_override_constants/margin_bottom = 50
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1268150303]
 layout_mode = 2
-theme_override_constants/separation = 50
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=223854671]
 custom_minimum_size = Vector2(0, 150)
@@ -68,23 +65,60 @@ label_settings = SubResource("LabelSettings_hh2l5")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FuelButton" parent="MarginContainer/VBoxContainer" unique_id=621913266 instance=ExtResource("1_ra3jl")]
+[node name="Info" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=621913266]
 layout_mode = 2
+theme = ExtResource("1_hh2l5")
 
-[node name="FuelButton2" parent="MarginContainer/VBoxContainer" unique_id=1236089163 instance=ExtResource("1_ra3jl")]
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Info" unique_id=395598538]
 layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 20
+metadata/_edit_use_anchors_ = true
 
-[node name="FuelButton3" parent="MarginContainer/VBoxContainer" unique_id=977731860 instance=ExtResource("1_ra3jl")]
+[node name="FuelName" type="Label" parent="MarginContainer/VBoxContainer/Info/VBoxContainer" unique_id=1968274772]
+custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
+text = "Fuel Name"
 
-[node name="FuelButton4" parent="MarginContainer/VBoxContainer" unique_id=685816676 instance=ExtResource("1_ra3jl")]
+[node name="FuelInfo" type="Label" parent="MarginContainer/VBoxContainer/Info/VBoxContainer" unique_id=1987908174]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+text = "Fuel Info"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="FuelButton5" parent="MarginContainer/VBoxContainer" unique_id=410150233 instance=ExtResource("1_ra3jl")]
+[node name="FuelDescription" type="Label" parent="MarginContainer/VBoxContainer/Info/VBoxContainer" unique_id=404539966]
+custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
+text = "Fuel Description"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="FuelButton6" parent="MarginContainer/VBoxContainer" unique_id=644300269 instance=ExtResource("1_ra3jl")]
+[node name="FuelDescription2" type="Label" parent="MarginContainer/VBoxContainer/Info/VBoxContainer" unique_id=1253691385]
+custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
+text = "Amount"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FuelDescription3" type="Label" parent="MarginContainer/VBoxContainer/Info/VBoxContainer" unique_id=1082829748]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Total"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1752265553]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "CASH AVAILABLE:"
+label_settings = SubResource("LabelSettings_hh2l5")
+horizontal_alignment = 1
+vertical_alignment = 2
 
 [node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=944087542]
 custom_minimum_size = Vector2(0, 150)

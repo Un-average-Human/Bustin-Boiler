@@ -5,9 +5,10 @@
 [resource]
 script = ExtResource("1_c4cv4")
 fuel_name = "Crude Oil"
+description = "Oil is the entry level fuel for those willing to try liquid fuels. Liquid fuels produce more heat compared to solid fuels since they are closer to multipliers than anything."
 state = 2
-cost = 3.0
+price = 5.0
 burn_duration = 22.0
 base_heat = 20.0
-pressure_bonus = 2.0
+bonus_pressure_multi = 0.25
 metadata/_custom_type_script = "uid://bciobaql15b13"

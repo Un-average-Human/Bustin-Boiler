@@ -63,7 +63,7 @@ func _ignite_furnace() -> void:
 	
 	for fuel in loaded_fuels:
 		heat += fuel.base_heat
-		pressure = (pressure + fuel.pressure_bonus) * fuel.total_multi
+		pressure = pressure * fuel.total_multi
 		total_duration += fuel.burn_duration
 	total_duration /= loaded_fuels.size()
 	

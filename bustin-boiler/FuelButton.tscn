@@ -1,23 +1,30 @@
 [gd_scene format=3 uid="uid://c3uy76vf1pwex"]
 
 [ext_resource type="Theme" uid="uid://cujk2tw7bgofk" path="res://Assets/OrderPaper.tres" id="1_ifdti"]
-[ext_resource type="Texture2D" uid="uid://d0r2fx620i42s" path="res://paper_checkbox_unchecked.png" id="2_ffpr6"]
+[ext_resource type="Script" uid="uid://n3skg2kupfrb" path="res://FuelButton.gd" id="2_cvup5"]
+[ext_resource type="PackedScene" uid="uid://bvxv6xl26vvw4" path="res://BetterSpinBox.tscn" id="2_la4ri"]
 
 [node name="FuelButton" type="VBoxContainer" unique_id=621913266]
-offset_right = 819.0
-offset_bottom = 104.0
+custom_minimum_size = Vector2(0, 150)
+offset_right = 940.0
+offset_bottom = 100.0
 theme = ExtResource("1_ifdti")
+script = ExtResource("2_cvup5")
 
 [node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=395598538]
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_vertical = 3
+theme_override_constants/separation = 20
 metadata/_edit_use_anchors_ = true
 
 [node name="FuelName" type="Label" parent="VBoxContainer" unique_id=1968274772]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
 text = "Uranium Rod"
 
 [node name="FuelInfo" type="Label" parent="VBoxContainer" unique_id=1987908174]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Price: $3
@@ -29,22 +36,21 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="FuelDescription" type="Label" parent="VBoxContainer" unique_id=404539966]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 text = "Timber is cheap, however it is not as efficient as other fuels, due to its tendency to burn faster and not generate as much heat."
+vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="CheckBox" type="SpinBox" parent="VBoxContainer" unique_id=1056783776]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-mouse_filter = 1
-
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1906054746]
-custom_minimum_size = Vector2(100, 0)
+[node name="FuelAmount" parent="VBoxContainer" unique_id=471481720 instance=ExtResource("2_la4ri")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(135, 0)
 layout_mode = 2
 
-[node name="CheckBox2" type="CheckBox" parent="VBoxContainer/CenterContainer" unique_id=1567316376]
+[node name="TotalCost" type="Label" parent="VBoxContainer" unique_id=1524135733]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_stretch_ratio = 0.0
-theme_override_icons/unchecked_disabled = ExtResource("2_ffpr6")
+text = "Test Price"
+autowrap_mode = 3

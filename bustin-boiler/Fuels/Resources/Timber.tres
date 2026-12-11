@@ -5,7 +5,8 @@
 [resource]
 script = ExtResource("1_tphj7")
 fuel_name = "Timber"
-cost = 1.0
+description = "Timber is cheap, however it is not as efficient as other fuels, due to its tendency to burn faster and not generate as much heat."
+price = 3.0
 burn_duration = 15.0
 base_heat = 10.0
 metadata/_custom_type_script = "uid://bciobaql15b13"

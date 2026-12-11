@@ -9,3 +9,8 @@ signal furnace_ready(has_fuel: bool)
 
 signal consume_water(amount: float)
 signal update_water_multi(multi: float)
+
+signal spawn_fuel
+
+signal round_cleared
+signal start_next_round
