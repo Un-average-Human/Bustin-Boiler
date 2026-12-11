@@ -2,20 +2,25 @@ extends Control
 class_name ShopUI
 
 @export var shop_tween_duration: float = 1.0
-var hidden_pos_y: float
 
 @export var available_fuels: Array[FuelInput]
 @export var fuel_button_scn: PackedScene
+
+@export var paper: PanelContainer
 @export var fuel_btn_container: VBoxContainer
 @export var cash_label: Label
+@export var order_btn: Button
 
 var fuel_rows: Array[FuelButton] = []
 
 func _ready() -> void:
 	visible = false
-	hidden_pos_y = get_viewport_rect().size.y
-	global_position.y = hidden_pos_y
+	global_position.y = _get_hidden_y()
+	
 	_add_fuel_buttons()
+	_show_shop()
+	
+	order_btn.pressed.connect(_order)
 
 func _add_fuel_buttons() -> void:
 	for fuel in available_fuels:
@@ -41,18 +46,33 @@ func _reload_prices() -> void:
 	
 	for row in fuel_rows:
 		row.fuel_amount.can_add = remaining >= row.fuel_data.price
-			
 	if cash_label:
 		cash_label.text = "TOTAL: $%d   |   CASH: $%d" % [total, Globals.money]
 
 
 
-func _show_shop():
+func _order() -> void:
+	_hide_shop()
+
+
+
+func _show_shop() -> void:
 	visible = true
 	
 	var tween = create_tween()
 	tween.tween_property(self, "global_position:y", 0.0, shop_tween_duration)\
 	.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-func _hide_shop():
-	pass
+func _hide_shop() -> void:
+	var tween = create_tween()
+	tween.tween_property(self, "global_position:y", _get_hidden_y(), shop_tween_duration)\
+	.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	
+	tween.tween_callback(func():
+		visible = false
+		SignalBus.start_next_round.emit()
+		queue_free())
+
+
+func _get_hidden_y() -> float:
+	return maxf(get_viewport_rect().size.y, paper.size.y) + 50

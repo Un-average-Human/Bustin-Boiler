@@ -4,7 +4,7 @@
 [ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="2_f8tgt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f8tgt"]
-size = Vector3(5.2543945, 1.3624268, 4.9416018)
+size = Vector3(2.1000001, 1.3624268, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7w815"]
 resource_name = "Material.001"
@@ -96,11 +96,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8000001, 0, 0)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1623820648]
-transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -1.8921764, 0.7, -0.28515625)
+transform = Transform3D(0.9396925, 0, -0.3420201, 0, 1, 0, 0.3420201, 0, 0.9396925, -0.17831391, 0.7, 1.3717432)
 shape = SubResource("BoxShape3D_f8tgt")
 
 [node name="TargetPoint" type="Marker3D" parent="." unique_id=747540894]
-transform = Transform3D(0.9396926, -3.3087225e-24, -0.34202012, -4.440892e-16, 1, -1.1316497e-24, 0.34202012, 0, 0.9396926, 0.40422213, 0.65, 1.9790299)
+transform = Transform3D(0.9396926, -3.3087225e-24, -0.34202012, -4.440892e-16, 1, -1.1316497e-24, 0.34202012, 0, 0.9396926, 0.2674141, 0.65, 2.354907)
 
 [node name="Label" type="Label" parent="." unique_id=452960582]
 offset_left = 138.0

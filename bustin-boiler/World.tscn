@@ -38,13 +38,16 @@ use_collision = true
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="World/Room" unique_id=258954674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5500001, -0.05000019)
-size = Vector3(5.2000003, 0.1, 6)
+size = Vector3(7, 0.1, 8)
 
 [node name="FuelChute" parent="World" unique_id=1651215889 instance=ExtResource("2_bcbcq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2.5)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
 
 [node name="Player" parent="." unique_id=897835171 instance=ExtResource("1_c6gwx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D2" type="Camera3D" parent="Player" unique_id=959914128]
+transform = Transform3D(-0.76604444, -0.16636568, 0.6208852, 0, 0.9659258, 0.25881904, -0.64278764, 0.1982669, -0.7399421, 0, 0, 0)
 
 [node name="Fuels" type="Node3D" parent="." unique_id=715104069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)

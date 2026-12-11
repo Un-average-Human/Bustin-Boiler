@@ -3,7 +3,7 @@ class_name Boiler
 
 @export_group("Basic")
 ##Target steam for the first round. Is multiplied by the target multiplier every round.
-@export var target_steam: int = 200
+@export var target_steam: int = 2
 ##Multiplies the targets by a set amount every round.
 @export var target_multiplier: float = 2.0
 ##How many times the ignition lever can be pulled before jamming
