@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvxv6xl26vvw4"]
 
-[ext_resource type="Script" uid="uid://bbl7oe8xkngxb" path="res://BetterSpinBox.gd" id="1_yicae"]
-[ext_resource type="FontFile" uid="uid://8ua0t3swqm0s" path="res://SpecialElite-Regular.ttf" id="2_v5o0c"]
+[ext_resource type="Script" uid="uid://bbl7oe8xkngxb" path="res://Game/Nodes/Scripts/BetterSpinBox.gd" id="1_tsn2t"]
+[ext_resource type="FontFile" uid="uid://8ua0t3swqm0s" path="res://Game/ShopMenu/Assets/SpecialElite-Regular.ttf" id="2_5arnq"]
 
 [node name="BetterSpinBox" type="HBoxContainer" unique_id=471481720]
 custom_minimum_size = Vector2(100, 0)
@@ -9,14 +9,14 @@ offset_right = 116.0
 offset_bottom = 36.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-script = ExtResource("1_yicae")
+script = ExtResource("1_tsn2t")
 
 [node name="MinusButton" type="Button" parent="." unique_id=490228685]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("2_v5o0c")
+theme_override_fonts/font = ExtResource("2_5arnq")
 theme_override_font_sizes/font_size = 30
 text = "-"
 
@@ -34,6 +34,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("2_v5o0c")
+theme_override_fonts/font = ExtResource("2_5arnq")
 theme_override_font_sizes/font_size = 30
 text = "+"

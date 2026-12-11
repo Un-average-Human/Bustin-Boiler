@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://cqkju2fs0d2j0"]
 
-[ext_resource type="PackedScene" uid="uid://bxgdarcq7l2x7" path="res://lever.tscn" id="1_2dftf"]
+[ext_resource type="PackedScene" uid="uid://bxgdarcq7l2x7" path="res://Game/Interactables/Scenes/lever.tscn" id="1_2dftf"]
 [ext_resource type="PackedScene" uid="uid://6s630kscoagf" path="res://Player/PlayerScene.tscn" id="1_c6gwx"]
 [ext_resource type="PackedScene" uid="uid://bwm5rhn35avhr" path="res://FuelChute.tscn" id="2_bcbcq"]
 [ext_resource type="PackedScene" uid="uid://dbyy2e7uk3g1c" path="res://Fuels/Fuel.tscn" id="4_js7pq"]
-[ext_resource type="PackedScene" uid="uid://des11iixtux53" path="res://Furnace.tscn" id="5_eu7l1"]
-[ext_resource type="PackedScene" uid="uid://bg61ifcy6jtwh" path="res://Boiler.tscn" id="6_p1v5b"]
-[ext_resource type="PackedScene" uid="uid://bttw550aoreou" path="res://water_tank.tscn" id="7_wygdx"]
+[ext_resource type="PackedScene" uid="uid://des11iixtux53" path="res://Game/Interactables/Scenes/Furnace.tscn" id="5_eu7l1"]
+[ext_resource type="PackedScene" uid="uid://bg61ifcy6jtwh" path="res://Game/Interactables/Scenes/Boiler.tscn" id="6_p1v5b"]
+[ext_resource type="PackedScene" uid="uid://bttw550aoreou" path="res://Game/Interactables/Scenes/water_tank.tscn" id="7_wygdx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2dftf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

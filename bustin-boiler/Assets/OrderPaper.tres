@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://cujk2tw7bgofk"]
 
-[ext_resource type="FontFile" uid="uid://8ua0t3swqm0s" path="res://SpecialElite-Regular.ttf" id="1_cf6mp"]
+[ext_resource type="FontFile" uid="uid://8ua0t3swqm0s" path="res://Game/ShopMenu/Assets/SpecialElite-Regular.ttf" id="1_cf6mp"]
 [ext_resource type="Texture2D" uid="uid://d0r2fx620i42s" path="res://paper_checkbox_unchecked.png" id="2_mjwmo"]
 [ext_resource type="Texture2D" uid="uid://3cf4cslnfosh" path="res://paper_checkbox_checked.png" id="2_wkxsa"]
 [ext_resource type="Texture2D" uid="uid://b2ex0egut2y8h" path="res://paper_down_arrow.png" id="4_2qk80"]

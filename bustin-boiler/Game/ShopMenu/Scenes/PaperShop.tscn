@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://c27k8v1uj427g"]
 
-[ext_resource type="Script" uid="uid://46hjndiojdc2" path="res://Shop.gd" id="1_2vyji"]
-[ext_resource type="Script" uid="uid://cvnayy7u4xmmp" path="res://FuelShopUI.gd" id="1_gu07j"]
-[ext_resource type="PackedScene" uid="uid://c06ndi5o2j2mp" path="res://Paper.tscn" id="1_q03ae"]
+[ext_resource type="Script" uid="uid://46hjndiojdc2" path="res://Game/ShopMenu/Scripts/ShopScroll.gd" id="1_2vyji"]
+[ext_resource type="Script" uid="uid://cvnayy7u4xmmp" path="res://Game/ShopMenu/Scripts/ShopUI.gd" id="1_gu07j"]
+[ext_resource type="PackedScene" uid="uid://c06ndi5o2j2mp" path="res://Game/ShopMenu/Scenes/Paper.tscn" id="1_q03ae"]
 [ext_resource type="Script" uid="uid://bciobaql15b13" path="res://Fuels/Scripts/FuelClass.gd" id="2_a03su"]
 [ext_resource type="Resource" uid="uid://dyghx0ab6lftg" path="res://Fuels/Resources/Timber.tres" id="3_btryn"]
 [ext_resource type="Resource" uid="uid://dyakjiio5drwv" path="res://Fuels/Resources/Coal.tres" id="4_t1l6k"]
 [ext_resource type="Resource" uid="uid://yh1cen8ljobb" path="res://Fuels/Resources/CrudeOil.tres" id="5_2wcij"]
-[ext_resource type="PackedScene" uid="uid://c3uy76vf1pwex" path="res://FuelButton.tscn" id="6_btryn"]
+[ext_resource type="PackedScene" uid="uid://c3uy76vf1pwex" path="res://Game/Nodes/Scenes/FuelButton.tscn" id="6_btryn"]
 
 [node name="Control" type="Control" unique_id=239140741 node_paths=PackedStringArray("fuel_btn_container", "cash_label")]
 layout_mode = 3
@@ -30,7 +30,7 @@ anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -517.5
 offset_right = 517.5
-offset_bottom = 56.0
+offset_bottom = 120.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4

@@ -1,13 +1,12 @@
 [gd_scene format=4 uid="uid://bxgdarcq7l2x7"]
 
-[ext_resource type="Script" uid="uid://d0w1ow7kjkpwc" path="res://Lever.gd" id="1_0ohsc"]
+[ext_resource type="Script" uid="uid://d0w1ow7kjkpwc" path="res://Game/Interactables/Scripts/Lever.gd" id="1_0ohsc"]
 [ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="2_1btnt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ic0j1"]
 size = Vector3(0.5, 1.5, 0.5)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7uavd"]
-load_path = "res://.godot/imported/LeverModel_PG_VolcanoForge_256.png-1d32034884ee195aff51fcdcebd1abc9.s3tc.ctex"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2a01b"]
 resource_name = "Material.001"

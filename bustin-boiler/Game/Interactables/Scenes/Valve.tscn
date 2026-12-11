@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://c1j17672bv1p5"]
 
-[ext_resource type="Script" uid="uid://drq0q4olrjl56" path="res://Valve.gd" id="1_ujsv4"]
+[ext_resource type="Script" uid="uid://drq0q4olrjl56" path="res://Game/Interactables/Scripts/Valve.gd" id="1_ujsv4"]
 [ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="2_icss2"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ovxpy"]

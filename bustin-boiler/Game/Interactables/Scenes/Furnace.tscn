@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://des11iixtux53"]
 
-[ext_resource type="Script" uid="uid://dwsvva1rrr5y7" path="res://Furnace.gd" id="1_v4kwd"]
+[ext_resource type="Script" uid="uid://dwsvva1rrr5y7" path="res://Game/Interactables/Scripts/Furnace.gd" id="1_v4kwd"]
 [ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="2_f8tgt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f8tgt"]

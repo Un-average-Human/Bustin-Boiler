@@ -12,6 +12,7 @@ var hidden_pos_y: float
 var fuel_rows: Array[FuelButton] = []
 
 func _ready() -> void:
+	visible = false
 	hidden_pos_y = get_viewport_rect().size.y
 	global_position.y = hidden_pos_y
 	_add_fuel_buttons()
@@ -47,6 +48,8 @@ func _reload_prices() -> void:
 
 
 func _show_shop():
+	visible = true
+	
 	var tween = create_tween()
 	tween.tween_property(self, "global_position:y", 0.0, shop_tween_duration)\
 	.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

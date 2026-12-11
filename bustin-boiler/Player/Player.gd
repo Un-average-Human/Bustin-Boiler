@@ -10,8 +10,8 @@ extends Node3D
 	Vector3(-15, 140, 0)]
 
 @export_subgroup("Visuals")
-@export var tween_duration: float = 0.4
-@export var rotation_delay: float = 0.4
+@export var tween_duration: float = 0.25
+@export var rotation_delay: float = 0.25
 
 @export_group("Controls")
 @export var left_area: ColorRect

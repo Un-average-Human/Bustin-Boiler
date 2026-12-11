@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://c3uy76vf1pwex"]
 
-[ext_resource type="Theme" uid="uid://cujk2tw7bgofk" path="res://Assets/OrderPaper.tres" id="1_ifdti"]
-[ext_resource type="Script" uid="uid://n3skg2kupfrb" path="res://FuelButton.gd" id="2_cvup5"]
-[ext_resource type="PackedScene" uid="uid://bvxv6xl26vvw4" path="res://BetterSpinBox.tscn" id="2_la4ri"]
+[ext_resource type="Theme" uid="uid://cujk2tw7bgofk" path="res://Assets/OrderPaper.tres" id="1_osag6"]
+[ext_resource type="Script" uid="uid://n3skg2kupfrb" path="res://Game/Nodes/Scripts/FuelButton.gd" id="2_6jr8b"]
+[ext_resource type="PackedScene" uid="uid://bvxv6xl26vvw4" path="res://Game/Nodes/Scenes/BetterSpinBox.tscn" id="3_b560r"]
 
 [node name="FuelButton" type="VBoxContainer" unique_id=621913266]
 custom_minimum_size = Vector2(0, 150)
 offset_right = 940.0
 offset_bottom = 100.0
-theme = ExtResource("1_ifdti")
-script = ExtResource("2_cvup5")
+theme = ExtResource("1_osag6")
+script = ExtResource("2_6jr8b")
 
 [node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=395598538]
 layout_mode = 2
@@ -43,7 +43,7 @@ text = "Timber is cheap, however it is not as efficient as other fuels, due to i
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="FuelAmount" parent="VBoxContainer" unique_id=471481720 instance=ExtResource("2_la4ri")]
+[node name="FuelAmount" parent="VBoxContainer" unique_id=471481720 instance=ExtResource("3_b560r")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(135, 0)
 layout_mode = 2

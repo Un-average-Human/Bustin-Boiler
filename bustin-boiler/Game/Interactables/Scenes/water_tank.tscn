@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://bttw550aoreou"]
 
-[ext_resource type="Script" uid="uid://5m166akj5pq" path="res://WaterTank.gd" id="1_cym1s"]
-[ext_resource type="PackedScene" uid="uid://c1j17672bv1p5" path="res://Valve.tscn" id="2_cym1s"]
-[ext_resource type="Shader" uid="uid://de8tbxrvvoig5" path="res://LiquidVolume.gdshader" id="3_5a8eg"]
+[ext_resource type="Script" uid="uid://5m166akj5pq" path="res://Game/Interactables/Scripts/WaterTank.gd" id="1_cym1s"]
+[ext_resource type="PackedScene" uid="uid://c1j17672bv1p5" path="res://Game/Interactables/Scenes/Valve.tscn" id="2_cym1s"]
+[ext_resource type="Shader" uid="uid://de8tbxrvvoig5" path="res://Assets/Interactables/WaterTank/LiquidVolume.gdshader" id="3_5a8eg"]
 [ext_resource type="Texture2D" uid="uid://b6ow1c2x871q3" path="res://Assets/AtlasTexture.png" id="4_ta34m"]
 [ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="4_usxfp"]
 [ext_resource type="Texture2D" uid="uid://bmchfkv1vvlbd" path="res://Assets/Interactables/WaterTank/WaterTankModel_WaterGauge.png" id="5_usxfp"]

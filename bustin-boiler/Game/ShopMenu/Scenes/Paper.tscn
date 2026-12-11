@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c06ndi5o2j2mp"]
 
 [ext_resource type="Theme" uid="uid://cujk2tw7bgofk" path="res://Assets/OrderPaper.tres" id="1_hh2l5"]
-[ext_resource type="Shader" uid="uid://c5m1g6lub7ka4" path="res://PaperShop.gdshader" id="2_r78mr"]
+[ext_resource type="Shader" uid="uid://c5m1g6lub7ka4" path="res://Game/ShopMenu/Assets/PaperShop.gdshader" id="2_r78mr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1o7yt"]
 shader = ExtResource("2_r78mr")

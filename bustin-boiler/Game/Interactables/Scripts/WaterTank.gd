@@ -15,7 +15,7 @@ var liquid_material: ShaderMaterial
 @export_group("Water Management")
 @export var max_water: float = 100
 @export var fill_time: float = 5
-@export var drain_time: float = 20
+@export var drain_time: float = 40
 
 @export_group("Water Multiplier")
 @export var min_boost_percentage: float = 0.5

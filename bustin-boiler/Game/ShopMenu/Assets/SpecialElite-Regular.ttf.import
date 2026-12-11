@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://8ua0t3swqm0s"
-path="res://.godot/imported/SpecialElite-Regular.ttf-b7b72116222bd92b1b1c502b76099fef.fontdata"
+path="res://.godot/imported/SpecialElite-Regular.ttf-4ae90a94e9986aa7b1c8ba0587868679.fontdata"
 
 [deps]
 
-source_file="res://SpecialElite-Regular.ttf"
-dest_files=["res://.godot/imported/SpecialElite-Regular.ttf-b7b72116222bd92b1b1c502b76099fef.fontdata"]
+source_file="res://Game/ShopMenu/Assets/SpecialElite-Regular.ttf"
+dest_files=["res://.godot/imported/SpecialElite-Regular.ttf-4ae90a94e9986aa7b1c8ba0587868679.fontdata"]
 
 [params]
 

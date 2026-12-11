@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bg61ifcy6jtwh"]
 
-[ext_resource type="Script" uid="uid://b0cw5opauntbt" path="res://Boiler.gd" id="1_2hbcx"]
-[ext_resource type="PackedScene" uid="uid://c1j17672bv1p5" path="res://Valve.tscn" id="2_qxxmk"]
+[ext_resource type="Script" uid="uid://b0cw5opauntbt" path="res://Game/Interactables/Scripts/Boiler.gd" id="1_2hbcx"]
+[ext_resource type="PackedScene" uid="uid://c1j17672bv1p5" path="res://Game/Interactables/Scenes/Valve.tscn" id="2_qxxmk"]
 [ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="3_vo8wr"]
 [ext_resource type="Texture2D" uid="uid://u2hnneimvbh5" path="res://Assets/Interactables/Boiler/BoilerModel_BoilerGauge.png" id="4_x2itu"]
 
