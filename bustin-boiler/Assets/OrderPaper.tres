@@ -1,0 +1,44 @@
+[gd_resource type="Theme" format=3 uid="uid://cujk2tw7bgofk"]
+
+[ext_resource type="FontFile" uid="uid://8ua0t3swqm0s" path="res://SpecialElite-Regular.ttf" id="1_cf6mp"]
+[ext_resource type="Texture2D" uid="uid://d0r2fx620i42s" path="res://paper_checkbox_unchecked.png" id="2_mjwmo"]
+[ext_resource type="Texture2D" uid="uid://3cf4cslnfosh" path="res://paper_checkbox_checked.png" id="2_wkxsa"]
+[ext_resource type="Texture2D" uid="uid://b2ex0egut2y8h" path="res://paper_down_arrow.png" id="4_2qk80"]
+[ext_resource type="Texture2D" uid="uid://dxjbs60eobp6q" path="res://paper_arrow_down_pressed.png" id="5_f2uro"]
+[ext_resource type="Texture2D" uid="uid://ehmqlvk1r332" path="res://paper_up_arrow.png" id="5_pdgfu"]
+[ext_resource type="Texture2D" uid="uid://d308lbd2i1lcm" path="res://paper_up_arrow_pressed.png" id="7_h1qx6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f2uro"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hh2l5"]
+bg_color = Color(0.9098039, 0.87058824, 0.78431374, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wkxsa"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_h1qx6"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_ao4w6"]
+
+[resource]
+Button/colors/font_color = Color(1, 0, 0, 1)
+Button/font_sizes/font_size = 45
+Button/fonts/font = ExtResource("1_cf6mp")
+CheckBox/constants/icon_max_width = 75
+CheckBox/icons/checked = ExtResource("2_wkxsa")
+CheckBox/icons/unchecked = ExtResource("2_mjwmo")
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/fonts/font = ExtResource("1_cf6mp")
+LineEdit/colors/font_color = Color(1, 0, 0, 1)
+LineEdit/font_sizes/font_size = 30
+LineEdit/fonts/font = ExtResource("1_cf6mp")
+LineEdit/styles/normal = SubResource("StyleBoxEmpty_f2uro")
+Panel/styles/panel = SubResource("StyleBoxFlat_hh2l5")
+PanelContainer/styles/panel = SubResource("StyleBoxEmpty_wkxsa")
+SpinBox/icons/down = ExtResource("4_2qk80")
+SpinBox/icons/down_disabled = SubResource("ImageTexture_h1qx6")
+SpinBox/icons/down_hover = ExtResource("4_2qk80")
+SpinBox/icons/down_pressed = ExtResource("5_f2uro")
+SpinBox/icons/up = ExtResource("5_pdgfu")
+SpinBox/icons/up_disabled = SubResource("ImageTexture_ao4w6")
+SpinBox/icons/up_hover = ExtResource("5_pdgfu")
+SpinBox/icons/up_pressed = ExtResource("7_h1qx6")

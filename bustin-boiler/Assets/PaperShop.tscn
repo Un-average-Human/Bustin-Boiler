@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://c27k8v1uj427g"]
+
+[ext_resource type="Script" uid="uid://46hjndiojdc2" path="res://Assets/Shop.gd" id="1_2vyji"]
+[ext_resource type="PackedScene" uid="uid://c06ndi5o2j2mp" path="res://Assets/Paper.tscn" id="1_q03ae"]
+
+[node name="Control" type="Control" unique_id=239140741]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shop" type="ScrollContainer" parent="." unique_id=387449780 node_paths=PackedStringArray("up_area", "down_area")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_right = -96.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+script = ExtResource("1_2vyji")
+up_area = NodePath("../UpArea")
+down_area = NodePath("../DownArea")
+
+[node name="FuelShop" type="VBoxContainer" parent="Shop" unique_id=286845785]
+layout_mode = 2
+size_flags_vertical = 6
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="TopSpacer" type="Control" parent="Shop/FuelShop" unique_id=1568534426]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Paper" parent="Shop/FuelShop" unique_id=256553556 instance=ExtResource("1_q03ae")]
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="BottomSpacer" type="Control" parent="Shop/FuelShop" unique_id=1737105511]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="UpArea" type="ColorRect" parent="." unique_id=597191834]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 16.0
+mouse_filter = 1
+
+[node name="UpArea2" type="ColorRect" parent="." unique_id=1508824502]
+layout_mode = 0
+offset_left = 15.999999
+offset_top = 15.783243
+offset_right = 632.1877
+offset_bottom = 31.791689
+rotation = 1.5707964
+mouse_filter = 1
+
+[node name="UpArea3" type="ColorRect" parent="." unique_id=1663370401]
+layout_mode = 0
+offset_left = 1152.0
+offset_top = 15.783243
+offset_right = 1768.1877
+offset_bottom = 31.791689
+rotation = 1.5707964
+mouse_filter = 1
+
+[node name="DownArea" type="ColorRect" parent="." unique_id=1160336690]
+layout_mode = 0
+offset_top = 632.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 1

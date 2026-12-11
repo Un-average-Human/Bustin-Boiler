@@ -29,6 +29,11 @@ class_name Boiler
 ##Multiplier for when there is not water in the tank.
 @export var low_water_multi: float = 2.0
 
+@export_group("Animation")
+@export var animation_player: AnimationPlayer
+@export var max_flywheel_speed: float = 5.5
+@export var min_flywheel_speed: float = 0.1
+
 var current_steam: float = 0.0
 var current_round: int = 1
 var ignitions_left: int = 3
@@ -46,6 +51,8 @@ var venting: bool
 
 const MIN_BAR: float = 10.0
 const MAX_BAR: float = 11.0
+
+var round_paused: bool = false
 
 func _ready() -> void:
 	ignitions_left = max_ignitions
@@ -75,20 +82,31 @@ func _start_boiler(heat: float, pressure: float, duration: float, combo_name: St
 	active_heat = base_heat
 	active_pressure = base_pressure
 
-func _advance_round():
+func _advance_round() -> void:
 	Globals.money += 6 + (current_round * 2) + ignitions_left
+	round_paused = true
+	burning = false
+	current_bar = 0.0
+	active_heat = base_heat
+	active_pressure = base_pressure
+	
+	#SignalBus.round_completed.emit(current_round)
+
+func start_next_round() -> void:
 	current_round += 1
 	current_steam = 0.0
 	current_bar = 0.0
-	burning = false
-	active_heat = base_heat
-	active_pressure = base_pressure
 	target_steam = roundi(target_steam * target_multiplier)
 	ignitions_left = max_ignitions
+	round_paused = false
 	
 	SignalBus.update_ignitions.emit(ignitions_left)
 
 func _physics_process(delta: float) -> void:
+	if round_paused:
+		animation_player.speed_scale = lerpf(animation_player.speed_scale, 0.0, 5.0 * delta)
+		return
+	
 	if venting and current_bar > 0.0:
 		current_bar = maxf(0.0, current_bar - vent_rate * delta)
 	
@@ -100,7 +118,12 @@ func _physics_process(delta: float) -> void:
 		current_water_multi = water_multi
 	current_bar += (bar_rate * current_water_multi) * delta
 	
+	var bar_ratio: float = clampf(current_bar / MAX_BAR, 0.0, 1.2)
+	var target_speed: float = lerpf(min_flywheel_speed, max_flywheel_speed, bar_ratio)
+	animation_player.speed_scale = lerpf(animation_player.speed_scale, target_speed, 5.0 * delta)
+	
 	if burning:
+		target_speed *= 1.35
 		var bar_bonus: float = 1.0
 		if current_bar >= MIN_BAR and current_bar <= MAX_BAR:
 			bar_bonus = bar_multiplier

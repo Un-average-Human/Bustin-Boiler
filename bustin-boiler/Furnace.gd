@@ -8,7 +8,11 @@ class_name Furnace
 
 @export_group("Animation")
 @export var target_point: Marker3D
-@export var tween_duration: float = 0.5
+@export var fuel_tween_duration: float = 0.5
+
+@export var furnace_door: Node3D
+@export var furnace_tween_duration: float = 0.5
+@export var furnace_door_target_rot: float = -110
 
 var loaded_fuels: Array[FuelInput] = []
 var fuels_loading: int = 0
@@ -30,12 +34,21 @@ func _fuel_intake(fuel: Node3D) -> void:
 		fuels_loading += 1
 		fuel.consumed = true
 		
-		var tween = create_tween()
-		tween.tween_property(fuel, "global_position", target_point.global_position, tween_duration)\
+		var furnace_tween = create_tween()
+		furnace_tween.tween_property(furnace_door, "rotation_degrees:y", furnace_door_target_rot, fuel_tween_duration)\
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		
+		var fuel_tween = create_tween()
+		fuel_tween.tween_property(fuel, "global_position", target_point.global_position, fuel_tween_duration)\
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-		await tween.finished
+		await fuel_tween.finished
 		
 		fuels_loading -= 1
+		if fuels_loading == 0:
+			var close_tween := create_tween()
+			close_tween.tween_property(furnace_door, "rotation_degrees:y", -20.0, furnace_tween_duration)\
+				.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+		
 		loaded_fuels.append(fuel.fuel_data)
 		SignalBus.furnace_ready.emit(!loaded_fuels.is_empty())
 		fuel.queue_free()

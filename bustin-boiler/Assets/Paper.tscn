@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://c06ndi5o2j2mp"]
+
+[ext_resource type="Theme" uid="uid://cujk2tw7bgofk" path="res://Assets/OrderPaper.tres" id="1_hh2l5"]
+[ext_resource type="PackedScene" uid="uid://c3uy76vf1pwex" path="res://Assets/FuelButton.tscn" id="1_ra3jl"]
+[ext_resource type="Shader" uid="uid://c5m1g6lub7ka4" path="res://Assets/PaperShop.gdshader" id="2_r78mr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1o7yt"]
+shader = ExtResource("2_r78mr")
+shader_parameter/maxLineWidth = 10.0
+shader_parameter/minLineWidth = 5.0
+shader_parameter/speed = 0.0
+shader_parameter/blockSize = 6.8010003230475
+shader_parameter/color = Color(0.9372549, 0.8980392, 0.80784315, 1)
+shader_parameter/tolerance = 0.0
+
+[sub_resource type="Gradient" id="Gradient_ocrq0"]
+colors = PackedColorArray(0.90948504, 0.8658594, 0.7911598, 1, 0.9372549, 0.8980392, 0.80784315, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tm4wy"]
+noise_type = 3
+frequency = 0.04
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mi3la"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_tm4wy")
+color_ramp = SubResource("Gradient_ocrq0")
+
+[sub_resource type="LabelSettings" id="LabelSettings_hh2l5"]
+font_size = 45
+font_color = Color(1, 0, 0, 1)
+
+[node name="Paper" type="PanelContainer" unique_id=50809075]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -21.0
+offset_right = -234.0
+offset_bottom = 729.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_hh2l5")
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=971470560]
+material = SubResource("ShaderMaterial_1o7yt")
+layout_mode = 2
+texture = SubResource("NoiseTexture2D_mi3la")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1532237498]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1268150303]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=223854671]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+text = "BOILER SUPPLY REQUISITION"
+label_settings = SubResource("LabelSettings_hh2l5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FuelButton" parent="MarginContainer/VBoxContainer" unique_id=621913266 instance=ExtResource("1_ra3jl")]
+layout_mode = 2
+
+[node name="FuelButton2" parent="MarginContainer/VBoxContainer" unique_id=1236089163 instance=ExtResource("1_ra3jl")]
+layout_mode = 2
+
+[node name="FuelButton3" parent="MarginContainer/VBoxContainer" unique_id=977731860 instance=ExtResource("1_ra3jl")]
+layout_mode = 2
+
+[node name="FuelButton4" parent="MarginContainer/VBoxContainer" unique_id=685816676 instance=ExtResource("1_ra3jl")]
+layout_mode = 2
+
+[node name="FuelButton5" parent="MarginContainer/VBoxContainer" unique_id=410150233 instance=ExtResource("1_ra3jl")]
+layout_mode = 2
+
+[node name="FuelButton6" parent="MarginContainer/VBoxContainer" unique_id=644300269 instance=ExtResource("1_ra3jl")]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=944087542]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+text = "STAMP & ORDER"

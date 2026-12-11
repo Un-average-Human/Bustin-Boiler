@@ -3,7 +3,11 @@ extends Node3D
 @export_group("Camera")
 @export_subgroup("Main Camera")
 @export var player_camera: Camera3D
-@export var angles: Array[int] = [-70, 0, 70, 140]
+@export var angles: Array[Vector3] = [
+	Vector3(0, -70, 0), 
+	Vector3.ZERO, 
+	Vector3(-15, 70, 0), 
+	Vector3(-15, 140, 0)]
 
 @export_subgroup("Visuals")
 @export var tween_duration: float = 0.4
@@ -21,7 +25,7 @@ var rotation_locked: bool = false
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 	
-	current_index = angles.find(0)
+	current_index = angles.find(Vector3.ZERO)
 	
 	for area: ColorRect in [left_area, right_area]:
 		area.mouse_entered.connect(_manage_camera_dir.bind(area, true))
@@ -60,6 +64,6 @@ func _step_angle():
 	
 	tween.tween_property(\
 		player_camera, \
-		"rotation_degrees:y", \
+		"rotation_degrees", \
 		angles[current_index], \
 		tween_duration).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)

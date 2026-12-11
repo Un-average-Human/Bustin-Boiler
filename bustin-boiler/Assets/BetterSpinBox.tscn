@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bvxv6xl26vvw4"]
+
+[node name="HBoxContainer" type="HBoxContainer" unique_id=471481720]
+custom_minimum_size = Vector2(100, 0)
+offset_right = 116.0
+offset_bottom = 36.0
+
+[node name="Button" type="Button" parent="." unique_id=490228685]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "+"
+
+[node name="Label" type="Label" parent="." unique_id=2039293886]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "999"
+
+[node name="Button2" type="Button" parent="." unique_id=2000511259]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "-"

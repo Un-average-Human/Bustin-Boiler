@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c3uy76vf1pwex"]
+
+[ext_resource type="Theme" uid="uid://cujk2tw7bgofk" path="res://Assets/OrderPaper.tres" id="1_ifdti"]
+[ext_resource type="Texture2D" uid="uid://d0r2fx620i42s" path="res://paper_checkbox_unchecked.png" id="2_ffpr6"]
+
+[node name="FuelButton" type="VBoxContainer" unique_id=621913266]
+offset_right = 819.0
+offset_bottom = 104.0
+theme = ExtResource("1_ifdti")
+
+[node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=395598538]
+layout_mode = 2
+size_flags_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="FuelName" type="Label" parent="VBoxContainer" unique_id=1968274772]
+layout_mode = 2
+text = "Uranium Rod"
+
+[node name="FuelInfo" type="Label" parent="VBoxContainer" unique_id=1987908174]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Price: $3
+Heat: 100
+Multiplier: 99x
+Duration: 6s"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FuelDescription" type="Label" parent="VBoxContainer" unique_id=404539966]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+text = "Timber is cheap, however it is not as efficient as other fuels, due to its tendency to burn faster and not generate as much heat."
+autowrap_mode = 3
+
+[node name="CheckBox" type="SpinBox" parent="VBoxContainer" unique_id=1056783776]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1906054746]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="CheckBox2" type="CheckBox" parent="VBoxContainer/CenterContainer" unique_id=1567316376]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 0.0
+theme_override_icons/unchecked_disabled = ExtResource("2_ffpr6")
