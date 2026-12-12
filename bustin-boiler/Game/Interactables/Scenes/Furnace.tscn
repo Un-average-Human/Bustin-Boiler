@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwsvva1rrr5y7" path="res://Game/Interactables/Scripts/Furnace.gd" id="1_v4kwd"]
 [ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="2_f8tgt"]
+[ext_resource type="Script" uid="uid://t5siw7vmcxun" path="res://Game/Interactables/Scenes/FurnaceDoor.gd" id="3_o8xkl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f8tgt"]
 size = Vector3(2.1000001, 1.3624268, 1)
@@ -45,6 +46,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_svyuc")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_j5yns"]
+size = Vector3(2, 1.3624268, 1.5)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qeamr"]
+height = 0.19999999
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_4xn5s"]
 _surfaces = [{
 "aabb": AABB(-1.0187504, -0.023535712, -0.51874995, 1.0434161, 0.3123041, 1.0374999),
@@ -79,17 +86,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_4xn5s")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_j5yns"]
-size = Vector3(2, 1.3624268, 1.5)
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_qeamr"]
-height = 0.19999999
-
 [node name="Furnace" type="StaticBody3D" unique_id=610905850 node_paths=PackedStringArray("consume_area", "target_point", "furnace_door")]
 script = ExtResource("1_v4kwd")
 consume_area = NodePath("Area3D")
 target_point = NodePath("TargetPoint")
-furnace_door = NodePath("FurnaceModel/Cylinder_008")
+furnace_door = NodePath("FurnaceDoor/Cylinder_008")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1938279284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8000001, 0, 0)
@@ -114,11 +115,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25986436, 0.5857963, 2.3732
 mesh = SubResource("ArrayMesh_vvy6v")
 surface_material_override/0 = ExtResource("2_f8tgt")
 
-[node name="Cylinder_008" type="MeshInstance3D" parent="FurnaceModel" unique_id=38855525]
-transform = Transform3D(0.9396926, 0.3420201, -1.4901161e-08, 1.4901161e-08, 0, 1, 0.3420201, -0.9396927, 0, 0.97441745, 0.6179005, 1.8714054)
-mesh = SubResource("ArrayMesh_j2oho")
-surface_material_override/0 = ExtResource("2_f8tgt")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1117038317]
 transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 0.27696538, 0.68449014, 2.326294)
 shape = SubResource("BoxShape3D_j5yns")
@@ -126,3 +122,13 @@ shape = SubResource("BoxShape3D_j5yns")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1338096868]
 transform = Transform3D(0.93969274, 0.34202015, 2.9802322e-08, 0, -4.371139e-08, 1, 0.34202018, -0.9396927, -2.9802322e-08, 0.5665465, 0.6844901, 1.5306765)
 shape = SubResource("CylinderShape3D_qeamr")
+
+[node name="FurnaceDoor" type="Node3D" parent="." unique_id=1689368901 node_paths=PackedStringArray("consume_area")]
+transform = Transform3D(0.9396926, 0.3420201, -1.4901161e-08, 1.4901161e-08, 0, 1, 0.3420201, -0.9396927, 0, 0.97441745, 0.6179005, 1.8714054)
+script = ExtResource("3_o8xkl")
+consume_area = NodePath("../Area3D")
+
+[node name="Cylinder_008" type="MeshInstance3D" parent="FurnaceDoor" unique_id=38855525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 1.110223e-16, 0, 1, 0, 0, 0)
+mesh = SubResource("ArrayMesh_j2oho")
+surface_material_override/0 = ExtResource("2_f8tgt")

@@ -17,12 +17,12 @@ func _on_input_event(interacting_camera: Node, event: InputEvent, event_position
 		grabbed = true
 		camera = interacting_camera
 		drag_height = base_height + 0.5
-		SignalBus.lock_camera.emit(true)
+		SignalBus.lock_camera.emit()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if grabbed and event.is_action_released("Grab"):
 		grabbed = false
-		SignalBus.lock_camera.emit(false)
+		SignalBus.lock_camera.emit()
 		linear_velocity = Vector3.ZERO
 
 func _physics_process(delta: float) -> void:

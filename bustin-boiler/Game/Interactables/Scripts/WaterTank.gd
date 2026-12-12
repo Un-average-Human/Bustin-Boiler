@@ -38,6 +38,7 @@ func _ready() -> void:
 	
 	SignalBus.consume_water.connect(_consume_water)
 	SignalBus.furnace_ignited.connect(_furnace_ignited)
+	SignalBus.round_cleared.connect(_round_cleared)
 	
 	fill_rate = max_water / fill_time
 	drain_rate = max_water / drain_time
@@ -47,16 +48,16 @@ func _ready() -> void:
 	display_water_percent = 1.0
 	_update_water()
 	
-	if water_valve:
-		water_valve.valve_toggled.connect(
-			func(active: bool, is_draining: bool):
-				if active:
-					filling = not is_draining
-					manual_draining = is_draining
-				else:
-					filling = false
-					manual_draining = false
-		)
+	water_valve.valve_toggled.connect(
+		func(active: bool, is_draining: bool):
+			if active:
+				filling = not is_draining
+				manual_draining = is_draining
+			else:
+				filling = false
+				manual_draining = false)
+
+
 
 func _furnace_ignited(_heat: float, _pressure: float, duration: float, _combo_name: String) -> void:
 	draining = true
@@ -81,6 +82,8 @@ func _consume_water(amount: float) -> void:
 	current_water = clamp(current_water - amount, 0.0, max_water)
 	_update_water()
 
+
+
 func _process(delta: float) -> void:
 	display_water_percent = lerpf(display_water_percent, water_percent, visual_smooth_speed * delta)
 	
@@ -100,3 +103,8 @@ func _physics_process(delta: float) -> void:
 	if draining:
 		current_water = clamp(current_water - drain_rate * delta, 0.0, max_water)
 	_update_water()
+
+
+
+func _round_cleared() -> void:
+	draining = false

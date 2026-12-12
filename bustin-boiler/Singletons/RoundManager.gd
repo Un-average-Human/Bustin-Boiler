@@ -6,6 +6,8 @@ func _ready() -> void:
 	SignalBus.round_cleared.connect(_round_manager)
 
 func _round_manager():
+	
+	
 	print("should be called")
 	var shop: ShopUI = SHOP_SCENE.instantiate()
 	add_child(shop)

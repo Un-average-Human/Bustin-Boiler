@@ -9,6 +9,7 @@ class_name ShopUI
 @export var paper: PanelContainer
 @export var fuel_btn_container: VBoxContainer
 @export var cash_label: Label
+@export var total_label: Label
 @export var order_btn: Button
 
 var fuel_rows: Array[FuelButton] = []
@@ -26,7 +27,7 @@ func _add_fuel_buttons() -> void:
 	for fuel in available_fuels:
 		var row: FuelButton = fuel_button_scn.instantiate()
 		fuel_btn_container.add_child(row)
-		fuel_btn_container.move_child(row, cash_label.get_index())
+		fuel_btn_container.move_child(row, total_label.get_index() - 2)
 		row.set_button_up(fuel)
 		
 		row.fuel_amount.value_changed.connect(func(_v): _reload_prices())
@@ -47,11 +48,19 @@ func _reload_prices() -> void:
 	for row in fuel_rows:
 		row.fuel_amount.can_add = remaining >= row.fuel_data.price
 	if cash_label:
-		cash_label.text = "TOTAL: $%d   |   CASH: $%d" % [total, Globals.money]
+		cash_label.text = "CASH: $%.2f" % [Globals.money]
+		total_label.text = "TOTAL: $%.2f" % [total]
 
 
 
 func _order() -> void:
+	var ordered_fuels: Dictionary[FuelInput, int]
+	for fuel in fuel_rows:
+		if fuel.fuel_amount.value > 0:
+			ordered_fuels[fuel.fuel_data] = fuel.fuel_amount.value
+			
+	print(ordered_fuels)
+	
 	_hide_shop()
 
 

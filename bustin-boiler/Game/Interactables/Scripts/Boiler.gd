@@ -3,7 +3,7 @@ class_name Boiler
 
 @export_group("Basic")
 ##Target steam for the first round. Is multiplied by the target multiplier every round.
-@export var target_steam: int = 2
+@export var target_steam: int = 200
 ##Multiplies the targets by a set amount every round.
 @export var target_multiplier: float = 2.0
 ##How many times the ignition lever can be pulled before jamming
@@ -33,6 +33,11 @@ class_name Boiler
 @export var animation_player: AnimationPlayer
 @export var max_flywheel_speed: float = 5.5
 @export var min_flywheel_speed: float = 0.1
+
+@export var gauge_pointer: Node3D
+@export var max_pointer_rot: float = -135
+@export var min_pointer_rot = 110
+@export var visual_smooth_speed: float = 8.0
 
 var current_steam: float = 0.0
 var current_round: int = 1
@@ -90,6 +95,7 @@ func _advance_round() -> void:
 	active_heat = base_heat
 	active_pressure = base_pressure
 	
+	SignalBus.lock_camera.emit()
 	SignalBus.round_cleared.emit()
 
 func start_next_round() -> void:
@@ -138,3 +144,6 @@ func _physics_process(delta: float) -> void:
 	
 	$Label3.text = "Round: %s\nSteam: %s / %s\nIgnitions: %s\nBAR: %s / %s" % \
 	[current_round, roundi(current_steam), target_steam, ignitions_left, snappedf(current_bar, 0.1), MAX_BAR]
+
+func _process(delta: float) -> void:
+	gauge_pointer.rotation_degrees.x = lerp(gauge_pointer.rotation_degrees.x, remap(current_bar, 0, MAX_BAR, min_pointer_rot, max_pointer_rot), visual_smooth_speed * delta)

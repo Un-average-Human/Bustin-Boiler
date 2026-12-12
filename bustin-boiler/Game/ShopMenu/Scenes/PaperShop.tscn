@@ -9,7 +9,10 @@
 [ext_resource type="Resource" uid="uid://yh1cen8ljobb" path="res://Fuels/Resources/CrudeOil.tres" id="5_2wcij"]
 [ext_resource type="PackedScene" uid="uid://c3uy76vf1pwex" path="res://Game/Nodes/Scenes/FuelButton.tscn" id="6_btryn"]
 
-[node name="Control" type="Control" unique_id=239140741 node_paths=PackedStringArray("paper", "fuel_btn_container", "cash_label", "order_btn")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ip2iy"]
+bg_color = Color(0, 0, 0, 0.6509804)
+
+[node name="Control" type="Control" unique_id=239140741 node_paths=PackedStringArray("paper", "fuel_btn_container", "cash_label", "total_label", "order_btn")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,7 +24,8 @@ available_fuels = Array[ExtResource("2_a03su")]([ExtResource("3_btryn"), ExtReso
 fuel_button_scn = ExtResource("6_btryn")
 paper = NodePath("Shop/FuelShop/Paper")
 fuel_btn_container = NodePath("Shop/FuelShop/Paper/MarginContainer/VBoxContainer")
-cash_label = NodePath("Shop/FuelShop/Paper/MarginContainer/VBoxContainer/CashLabel")
+cash_label = NodePath("Shop/FuelShop/Paper/MarginContainer/VBoxContainer/HBoxContainer/CashLabel")
+total_label = NodePath("Shop/FuelShop/Paper/MarginContainer/VBoxContainer/TotalLabel")
 order_btn = NodePath("Shop/FuelShop/Paper/MarginContainer/VBoxContainer/Button")
 
 [node name="Shop" type="ScrollContainer" parent="." unique_id=387449780 node_paths=PackedStringArray("up_area", "down_area")]
@@ -86,5 +90,17 @@ anchor_bottom = 1.0
 offset_top = -48.0
 mouse_filter = 1
 color = Color(1, 1, 1, 0)
+
+[node name="Panel" type="Panel" parent="." unique_id=550100761]
+top_level = true
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ip2iy")
 
 [editable path="Shop/FuelShop/Paper"]

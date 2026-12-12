@@ -14,7 +14,7 @@ shader_parameter/color = Color(0.9372549, 0.8980392, 0.80784315, 1)
 shader_parameter/tolerance = 0.0
 
 [sub_resource type="Gradient" id="Gradient_ocrq0"]
-colors = PackedColorArray(0.90948504, 0.8658594, 0.7911598, 1, 0.9372549, 0.8980392, 0.80784315, 1)
+colors = PackedColorArray(0.9372549, 0.8980392, 0.80784315, 1, 0.9372549, 0.8980392, 0.80784315, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_tm4wy"]
 noise_type = 3
@@ -26,10 +26,42 @@ height = 1024
 noise = SubResource("FastNoiseLite_tm4wy")
 color_ramp = SubResource("Gradient_ocrq0")
 
+[sub_resource type="LabelSettings" id="LabelSettings_025o5"]
+font = ExtResource("3_lckbf")
+font_size = 30
+font_color = Color(0.72156864, 0.16078432, 0.14117648, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lckbf"]
+font = ExtResource("3_lckbf")
+font_size = 30
+font_color = Color(0.72156864, 0.16078432, 0.14117648, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_hh2l5"]
 font = ExtResource("3_lckbf")
 font_size = 30
 font_color = Color(0.72156864, 0.16078432, 0.14117648, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lckbf"]
+shader = ExtResource("2_r78mr")
+shader_parameter/maxLineWidth = 10.0
+shader_parameter/minLineWidth = 5.0
+shader_parameter/speed = 0.0
+shader_parameter/blockSize = 20.0
+shader_parameter/color = Color(0.72156864, 0.16078432, 0.14117648, 1)
+shader_parameter/tolerance = 0.0
+
+[sub_resource type="Gradient" id="Gradient_025o5"]
+offsets = PackedFloat32Array(0.44956142)
+colors = PackedColorArray(0.72156864, 0.16078432, 0.14117648, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hef4u"]
+noise_type = 3
+frequency = 0.04
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_42gb8"]
+height = 5
+noise = SubResource("FastNoiseLite_hef4u")
+color_ramp = SubResource("Gradient_025o5")
 
 [node name="Paper" type="PanelContainer" unique_id=50809075]
 anchors_preset = 5
@@ -59,13 +91,53 @@ theme_override_constants/margin_bottom = 50
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1268150303]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=223854671]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=130081260]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="CashLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1752265553]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CASH:"
+label_settings = SubResource("LabelSettings_025o5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=223854671]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 text = "BOILER SUPPLY REQUISITION"
+label_settings = SubResource("LabelSettings_lckbf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=395256780]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ROUND 1"
 label_settings = SubResource("LabelSettings_hh2l5")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TextureRect4" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=336343757]
+material = SubResource("ShaderMaterial_lckbf")
+custom_minimum_size = Vector2(850, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="TextureRect3" type="TextureRect" parent="MarginContainer/VBoxContainer/TextureRect4" unique_id=1481918586]
+material = SubResource("ShaderMaterial_lckbf")
+custom_minimum_size = Vector2(850, 0)
+layout_mode = 0
+offset_top = -9.0
+offset_right = 850.0
+offset_bottom = -4.0
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = SubResource("NoiseTexture2D_42gb8")
 
 [node name="Info" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=621913266]
 layout_mode = 2
@@ -81,6 +153,7 @@ metadata/_edit_use_anchors_ = true
 custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
 text = "Fuel Name"
+horizontal_alignment = 1
 
 [node name="FuelInfo" type="Label" parent="MarginContainer/VBoxContainer/Info/VBoxContainer" unique_id=1987908174]
 custom_minimum_size = Vector2(150, 0)
@@ -114,10 +187,29 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="CashLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1752265553]
+[node name="LineSeparator" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1646882514]
+material = SubResource("ShaderMaterial_lckbf")
+custom_minimum_size = Vector2(850, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="TextureRect3" type="TextureRect" parent="MarginContainer/VBoxContainer/LineSeparator" unique_id=979511259]
+material = SubResource("ShaderMaterial_lckbf")
+custom_minimum_size = Vector2(850, 0)
+layout_mode = 0
+offset_top = 54.0
+offset_right = 850.0
+offset_bottom = 59.0
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = SubResource("NoiseTexture2D_42gb8")
+
+[node name="TotalLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=686342763]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-text = "CASH AVAILABLE:"
+size_flags_horizontal = 3
+text = "TOTAL:"
 label_settings = SubResource("LabelSettings_hh2l5")
 horizontal_alignment = 1
 vertical_alignment = 2

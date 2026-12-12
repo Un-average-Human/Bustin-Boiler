@@ -34,20 +34,12 @@ func _fuel_intake(fuel: Node3D) -> void:
 		fuels_loading += 1
 		fuel.consumed = true
 		
-		var furnace_tween = create_tween()
-		furnace_tween.tween_property(furnace_door, "rotation_degrees:y", furnace_door_target_rot, fuel_tween_duration)\
-		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		
 		var fuel_tween = create_tween()
 		fuel_tween.tween_property(fuel, "global_position", target_point.global_position, fuel_tween_duration)\
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-		await fuel_tween.finished
 		
+		await fuel_tween.finished
 		fuels_loading -= 1
-		if fuels_loading == 0:
-			var close_tween := create_tween()
-			close_tween.tween_property(furnace_door, "rotation_degrees:y", -20.0, furnace_tween_duration)\
-				.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 		
 		loaded_fuels.append(fuel.fuel_data)
 		SignalBus.furnace_ready.emit(!loaded_fuels.is_empty())

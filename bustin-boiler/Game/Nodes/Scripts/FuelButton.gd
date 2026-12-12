@@ -23,4 +23,4 @@ func set_button_up(data: FuelInput) -> void:
 	_manage_total_cost(0.0)
 	
 func _manage_total_cost(new_value: float) -> void:
-	total_cost.text = "$" + str(snappedf(fuel_data.price * new_value, 0.01))
+	total_cost.text = "$%.2f" % [fuel_data.price * new_value]

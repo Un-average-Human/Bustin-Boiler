@@ -10,7 +10,6 @@ radius = 0.6
 height = 2.77417
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_x2itu"]
-load_path = "res://.godot/imported/BoilerModel_PG_VolcanoForge_256.png-3678e7a0f4cafd47f1fc73885bdc64bc.s3tc.ctex"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gl302"]
 resource_name = "Material.001"
@@ -396,10 +395,11 @@ _data = {
 &"Flywheel": SubResource("Animation_vo8wr")
 }
 
-[node name="Boiler" type="StaticBody3D" unique_id=632263499 node_paths=PackedStringArray("release_valve", "animation_player")]
+[node name="Boiler" type="StaticBody3D" unique_id=632263499 node_paths=PackedStringArray("release_valve", "animation_player", "gauge_pointer")]
 script = ExtResource("1_2hbcx")
 release_valve = NodePath("Valve")
 animation_player = NodePath("BoilerModel/AnimationPlayer")
+gauge_pointer = NodePath("BoilerModel/GaugePointer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484889538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4623249, -2.3)
@@ -455,7 +455,7 @@ transform = Transform3D(-0.5735765, 0, 0.81915194, 0, 1, 0, -0.81915194, 0, -0.5
 mesh = SubResource("ArrayMesh_ybc4q")
 surface_material_override/0 = ExtResource("3_vo8wr")
 
-[node name="Plane_002" type="MeshInstance3D" parent="BoilerModel" unique_id=689205679]
+[node name="GaugePointer" type="MeshInstance3D" parent="BoilerModel" unique_id=689205679]
 transform = Transform3D(0, -0.96592575, 0.2588192, 1, 0, 2.9802322e-08, 0, 0.2588192, 0.96592575, -1.3096049, 1.1401609, 0.28546476)
 mesh = SubResource("ArrayMesh_1l62f")
 surface_material_override/0 = ExtResource("3_vo8wr")

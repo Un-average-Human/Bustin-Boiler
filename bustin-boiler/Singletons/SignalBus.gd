@@ -1,6 +1,6 @@
 extends Node
 
-signal lock_camera(locking: bool)
+signal lock_camera
 signal lever_pulled
 
 signal furnace_ignited(heat: float, pressure: float, duration: float, combo_name: String)
