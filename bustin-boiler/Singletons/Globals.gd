@@ -1,3 +1,3 @@
 extends Node
 
-var money: float = 10.0
+var money: float = 5.0

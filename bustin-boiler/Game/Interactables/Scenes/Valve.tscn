@@ -8,7 +8,6 @@ height = 0.2
 radius = 0.24267578
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qxxmk"]
-load_path = "res://.godot/imported/Boiler_PG_VolcanoForge_256.png-52f22f3f0cecaa77fef0ec1dd83539c3.s3tc.ctex"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbip4"]
 resource_name = "Material.001"

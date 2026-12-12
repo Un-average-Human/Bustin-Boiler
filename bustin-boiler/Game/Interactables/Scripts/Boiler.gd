@@ -3,7 +3,7 @@ class_name Boiler
 
 @export_group("Basic")
 ##Target steam for the first round. Is multiplied by the target multiplier every round.
-@export var target_steam: int = 200
+@export var target_steam: int = 100
 ##Multiplies the targets by a set amount every round.
 @export var target_multiplier: float = 2.0
 ##How many times the ignition lever can be pulled before jamming
@@ -68,6 +68,7 @@ func _ready() -> void:
 		water_amount = amount)
 	
 	SignalBus.update_ignitions.emit(ignitions_left)
+	SignalBus.start_next_round.connect(_start_next_round)
 	
 	release_valve.valve_toggled.connect(func(active: bool, _draining: bool): venting = active)
 
@@ -88,17 +89,16 @@ func _start_boiler(heat: float, pressure: float, duration: float, combo_name: St
 	active_pressure = base_pressure
 
 func _advance_round() -> void:
-	Globals.money += 6 + (current_round * 2) + ignitions_left
+	Globals.money += 6 + (2 * current_round) + ignitions_left 
 	round_paused = true
 	burning = false
 	current_bar = 0.0
 	active_heat = base_heat
 	active_pressure = base_pressure
 	
-	SignalBus.lock_camera.emit()
 	SignalBus.round_cleared.emit()
 
-func start_next_round() -> void:
+func _start_next_round() -> void:
 	current_round += 1
 	current_steam = 0.0
 	current_bar = 0.0

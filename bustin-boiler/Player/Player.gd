@@ -10,8 +10,8 @@ extends Node3D
 	Vector3(-15, 140, 0)]
 
 @export_subgroup("Visuals")
-@export var tween_duration: float = 0.25
-@export var rotation_delay: float = 0.25
+@export var tween_duration: float = 0.5
+@export var rotation_delay: float = 0.75
 
 @export_group("Controls")
 @export var left_area: ColorRect
@@ -32,9 +32,9 @@ func _ready() -> void:
 		area.mouse_exited.connect(_manage_camera_dir.bind(area, false))
 	
 	SignalBus.lock_camera.connect(func(): 
-		print(rotation_locked)
-		rotation_locked = !rotation_locked
-		print(rotation_locked))
+		rotation_locked = true)
+	SignalBus.unlock_camera.connect(func():
+		rotation_locked = false)
 
 func _unhandled_input(event: InputEvent) -> void:
 	

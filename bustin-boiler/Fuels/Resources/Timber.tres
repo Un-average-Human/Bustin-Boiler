@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="FuelInput" format=3 uid="uid://dyghx0ab6lftg"]
 
+[ext_resource type="ArrayMesh" uid="uid://c6cg0f5di550a" path="res://Assets/Fuels/Timber/TimberMesh.tres" id="1_iga7k"]
 [ext_resource type="Script" uid="uid://bciobaql15b13" path="res://Fuels/Scripts/FuelClass.gd" id="1_tphj7"]
 
 [resource]
 script = ExtResource("1_tphj7")
 fuel_name = "Timber"
 description = "Timber is cheap, however it is not as efficient as other fuels, due to its tendency to burn faster and not generate as much heat."
-price = 3.0
+fuel_mesh = ExtResource("1_iga7k")
+price = 1.0
 burn_duration = 15.0
 base_heat = 10.0
 metadata/_custom_type_script = "uid://bciobaql15b13"

@@ -26,9 +26,6 @@ func _ready() -> void:
 	consume_area.body_entered.connect(_fuel_intake)
 
 func _fuel_intake(fuel: Node3D) -> void:
-	if burning:
-		return
-	
 	if fuel is FuelObject and not fuel.grabbed and \
 	not fuel.consumed and loaded_fuels.size() + fuels_loading < max_fuels:
 		fuels_loading += 1
@@ -66,10 +63,6 @@ func _ignite_furnace() -> void:
 	loaded_fuels.clear()
 	SignalBus.furnace_ready.emit(false)
 	SignalBus.consume_water.emit(water_consumed)
-	
-	burning = true
-	await get_tree().create_timer(total_duration).timeout
-	burning = false
 
 func _get_combo() -> Dictionary:
 	var best: int = 0

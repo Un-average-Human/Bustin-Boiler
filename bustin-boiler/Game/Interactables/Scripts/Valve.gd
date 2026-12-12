@@ -18,13 +18,13 @@ func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3,
 		is_spinning = false
 		grabbed = true
 		reverse = false
-		SignalBus.lock_camera.emit(true)
+		SignalBus.lock_camera.emit()
 		
 	elif can_reverse and event.is_action_pressed("CloseValve"):
 		is_spinning = false
 		grabbed = true
 		reverse = true
-		SignalBus.lock_camera.emit(true)
+		SignalBus.unlock_camera.emit()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if grabbed and event.is_action_released("OpenValve") or can_reverse and event.is_action_released("CloseValve"):
@@ -33,7 +33,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif can_reverse and Input.is_action_pressed("CloseValve"):
 			reverse = true
 		else:
-			SignalBus.lock_camera.emit(false)
+			SignalBus.unlock_camera.emit()
 			grabbed = false
 
 func _process(delta: float) -> void:

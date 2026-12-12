@@ -2,30 +2,32 @@ extends RigidBody3D
 class_name FuelObject
 
 @export var fuel_data: FuelInput
+@export var mesh_instance: MeshInstance3D
+@export var collision_shape: CollisionShape3D
+@export var drag_height: float = 0.5
 
 var consumed: bool = false
 var grabbed: bool = false
 var camera: Camera3D
-var base_height: float
-var drag_height: float
 
 func _ready() -> void:
-	base_height = global_position.y
+	mesh_instance.set_mesh(fuel_data.fuel_mesh)
+	collision_shape.set_shape(fuel_data.fuel_mesh.create_convex_shape())
 
-func _on_input_event(interacting_camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+func _on_input_event(interacting_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event.is_action_pressed("Grab") and roundi(interacting_camera.rotation_degrees.y) == 140:
 		grabbed = true
+		sleeping = false
 		camera = interacting_camera
-		drag_height = base_height + 0.5
 		SignalBus.lock_camera.emit()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if grabbed and event.is_action_released("Grab"):
 		grabbed = false
-		SignalBus.lock_camera.emit()
+		SignalBus.unlock_camera.emit()
 		linear_velocity = Vector3.ZERO
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not grabbed or consumed:
 		return
 	

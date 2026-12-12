@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="FuelInput" format=3 uid="uid://yh1cen8ljobb"]
 
+[ext_resource type="ArrayMesh" uid="uid://01d20m3efgiu" path="res://Assets/Fuels/Oil/OilMesh.tres" id="1_4uqiw"]
 [ext_resource type="Script" uid="uid://bciobaql15b13" path="res://Fuels/Scripts/FuelClass.gd" id="1_c4cv4"]
 
 [resource]
 script = ExtResource("1_c4cv4")
 fuel_name = "Crude Oil"
 description = "Oil is the entry level fuel for those willing to try liquid fuels. Liquid fuels produce more heat compared to solid fuels since they are closer to multipliers than anything."
+fuel_mesh = ExtResource("1_4uqiw")
 state = 2
 price = 5.0
-burn_duration = 22.0
-base_heat = 20.0
-bonus_pressure_multi = 0.25
+burn_duration = 37.0
+base_heat = 35.0
+bonus_pressure_multi = 0.5
 metadata/_custom_type_script = "uid://bciobaql15b13"

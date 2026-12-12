@@ -11,11 +11,10 @@
 height = 2.6000001
 radius = 1.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6legh"]
-resource_name = "Material.001"
-cull_mode = 2
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trwly"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.13725491)
 albedo_texture = ExtResource("4_ta34m")
-roughness = 0.5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ivi2q"]
 _surfaces = [{
@@ -41,7 +40,7 @@ _surfaces = [{
 "index_count": 384,
 "index_data": PackedByteArray("IAAFAAIAIAAwAAUAMAAHAAUAMQAgAAIAMQACAAQAMgAwACAAMwAxAAQAMwAEAAgANAAgADEANAAyACAANQAxADMANQA0ADEANgAzAAgANgAIAAwANwA1ADMANwAzADYALgA0ADUALQA1ADcALQAuADUAOAA2AAwACgAuAC0ADgAKAC0ACgAGAC4ADgAtACwALAAtADcAEgAOACwAOAAMABAAOQA3ADYAOQA2ADgALAA3ADkAEgAsACsAKwAsADkAFgASACsAOgA4ABAAOwA5ADgAKwA5ADsAOwA4ADoAOgAQABQAKgArADsAFgArACoAGgAWACoAKgA7ADwAPAA7ADoAGgAqACkAKQAqADwAHgAaACkAPQA6ABQAPAA6AD0APQAUABgAKQA8AD4APgA8AD0AHgApACgAKAApAD4AHQAeACgAPwA9ABgAPgA9AD8APwAYABwAKAA+AEAAQAA+AD8AHQAoACcAJwAoAEAAGQAdACcAQQA/ABwAQAA/AEEAQQAcAB8AJwBAAEIAQgBAAEEAGQAnACYAJgAnAEIAFQAZACYAQwBBAB8AQgBBAEMAQwAfABsAJgBCAEQARABCAEMAFQAmACUAJQAmAEQAEQAVACUARQBDABsARABDAEUARQAbABcAJQBEAEYARgBEAEUAEQAlACQAJAAlAEYADQARACQARwBFABcARgBFAEcARwAXABMAJABGAEgASABGAEcADQAkACMAIwAkAEgACQANACMASQBHABMASABHAEkASQATAA8AIwBIAEoASgBIAEkACQAjACIAIgAjAEoAAwAJACIASwBJAA8ASgBJAEsASwAPAAsAIgBKAEwATABKAEsAAwAiACEAIQAiAEwAAQADACEATQBLAAsATABLAE0ATQALAAcAMABNAAcATgBMAE0ATgBNADAAIQBMAE4AMgBOADAAAQAhAE8ATwAhAE4ATwBOADIAAAABAE8ALwBPADIAAABPAC8ALwAyADQABgAAAC8ALgAvADQABgAvAC4A"),
 "lods": [0.012677198, PackedByteArray("IAAFAAIABAAgAAIAIAAhAAUAIQAHAAUAAQAhACAAIQAiAAcAAQADACEAAwAiACEAIgALAAcAAwAJACIAIgAjAAsACQAjACIAIwAPAAsACQANACMAIwAkAA8ADQAkACMAJAATAA8ADQARACQAJAAlABMAEQAlACQAJQAXABMAEQAVACUAJQAmABcAFQAmACUAJgAbABcAFQAZACYAJgAnABsAGQAnACYAJwAfABsAGQAdACcAJwAoAB8AHQAoACcAKAAcAB8AHQAeACgAKAApABwAHgApACgAKQAYABwAHgAaACkAKQAqABgAGgAqACkAKgAUABgAGgAWACoAKgArABQAFgArACoAKwAQABQAFgASACsAKwAsABAAEgAsACsALAAMABAAEgAOACwALAAtAAwADgAtACwALQAIAAwADgAKAC0ALQAuAAgACgAuAC0ALgAEAAgACgAGAC4ALgAvAAQABgAvAC4ALwAgAAQABgAAAC8ALwABACAAAAABAC8A"), 0.023034327, PackedByteArray("AAABAAIAAQADAAIAAAACAAQAAgADAAUABgAAAAQAAwAHAAUABgAEAAgAAwAJAAcACgAGAAgACQALAAcACgAIAAwACQANAAsADgAKAAwADQAPAAsADgAMABAADQARAA8AEgAOABAAEQATAA8AEgAQABQAEQAVABMAFgASABQAFQAXABMAFgAUABgAFQAZABcAGgAWABgAGQAbABcAGgAYABwAGQAdABsAHgAaABwAHQAfABsAHgAcAB8AHQAeAB8A")],
-"material": SubResource("StandardMaterial3D_6legh"),
+"material": SubResource("StandardMaterial3D_trwly"),
 "name": "Material.001",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -51,10 +50,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ivi2q")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_usxfp"]
-transparency = 1
-albedo_color = Color(1, 1, 1, 0.43137255)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6legh"]
+resource_name = "Material.001"
+cull_mode = 2
 albedo_texture = ExtResource("4_ta34m")
+roughness = 0.5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_h2t0x"]
 _surfaces = [{
@@ -90,7 +90,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_h2t0x")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nq26u"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_trwly"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_hsce5"]
 _surfaces = [{
@@ -115,7 +115,7 @@ _surfaces = [{
 "index_count": 180,
 "index_data": PackedByteArray("AAAUAAIAAAAkABQAJAAlABQAJAAKACUACgALACUACgAmAAsAJgAnAAsAJgAVACcAFQAWACcAFQAoABYAKAApABYAKAABACkAAQADACkAAQAqAAMAKgArAAMAKgAXACsAFwAYACsAFwAsABgALAAtABgALAAEAC0ABAAZAC0ABAAuABkALgAvABkALgAaAC8AGgAMAC8AGgAwAAwAMAAxAAwAMAANADEADQAbADEADQAyABsAMgAFABsAMgAGAAUAMwAOAB0ADgA0ABwAMwA0AA4ANAA1ABAANAA2ADUAMwA2ADQANQA2AB8ANwAzABEAOAAzADcANgAzADgAOAA3ACAANgA4ADkAOQA4AA8ANgA5AB4AOgA7AAgAOwA8ABMAOgA8ADsAPAA9ACEAPAA+AD0AOgA+ADwAPQA+AAcAPwA6ABIAQAA6AD8APgA6AEAAQAA/ACMAPgBAAEEAQQBAAAkAPgBBACIA"),
 "lods": [0.0747531, PackedByteArray("AAAUAAIAAAAKABQACgALABQACgAVAAsAFQAWAAsAFQABABYAAQADABYAAQAXAAMAFwAYAAMAFwAEABgABAAZABgABAAaABkAGgAMABkAGgANAAwADQAbAAwADQAGABsABgAFABsADgAQABwAHQAQAA4AHQAeABAAEAAeAB8AHgAdACAAIAAdABEAHgAgAA8ACAAhABMACAAiACEAIQAiAAcAIgAIACMAIwAIABIAIgAjAAkA"), 0.39844084, PackedByteArray("AAAKAAIACgALAAIACgABAAsAAQADAAsAAQAEAAMABAAMAAMABAANAAwADQAGAAwABgAFAAwADgAPABAADwAOABEACQAIABIABwAIAAkACAAHABMA"), 1.2804512, PackedByteArray("AAABAAIAAQADAAIAAQAEAAMABAAFAAMABAAGAAUABwAIAAkA")],
-"material": SubResource("StandardMaterial3D_nq26u"),
+"material": SubResource("ShaderMaterial_trwly"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 66,
@@ -127,8 +127,8 @@ shadow_mesh = SubResource("ArrayMesh_hsce5")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oxv82"]
 render_priority = 0
 shader = ExtResource("3_5a8eg")
-shader_parameter/_FillColor = Color(0, 0.30538663, 0.51153445, 1)
-shader_parameter/_SurfaceColor = Color(1.347661e-06, 0.4779507, 0.7443862, 1)
+shader_parameter/_FillColor = Color(0, 0.093665905, 0.1855574, 1)
+shader_parameter/_SurfaceColor = Color(0, 0.11599495, 0.20144963, 1)
 shader_parameter/_FillLevel = 0.0
 shader_parameter/_MaxHeight = 2.0
 shader_parameter/_AngleZ = 0.0
@@ -264,7 +264,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 [node name="Cylinder_005" type="MeshInstance3D" parent="WaterTankModel" unique_id=344545569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -2.5)
 mesh = SubResource("ArrayMesh_5kw3y")
-surface_material_override/0 = SubResource("StandardMaterial3D_usxfp")
 
 [node name="Cylinder_011" type="MeshInstance3D" parent="WaterTankModel" unique_id=1975054600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10731608, 1.2659544, -2.499427)

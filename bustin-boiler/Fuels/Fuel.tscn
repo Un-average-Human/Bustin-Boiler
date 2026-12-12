@@ -3,20 +3,14 @@
 [ext_resource type="Script" uid="uid://crm74jescurhx" path="res://Fuels/Scripts/FuelObject.gd" id="1_mi4i8"]
 [ext_resource type="Resource" uid="uid://dyghx0ab6lftg" path="res://Fuels/Resources/Timber.tres" id="2_m8ilk"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_afa4n"]
-size = Vector3(0.25, 0.25, 0.25)
-
-[sub_resource type="BoxMesh" id="BoxMesh_mi4i8"]
-size = Vector3(0.25, 0.25, 0.25)
-
-[node name="Fuel" type="RigidBody3D" unique_id=1578380274]
+[node name="Fuel" type="RigidBody3D" unique_id=1578380274 node_paths=PackedStringArray("mesh_instance", "collision_shape")]
 script = ExtResource("1_mi4i8")
 fuel_data = ExtResource("2_m8ilk")
+mesh_instance = NodePath("CollisionShape3D/MeshInstance3D")
+collision_shape = NodePath("CollisionShape3D")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1376948541]
-shape = SubResource("BoxShape3D_afa4n")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=581872978]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=1876185606]
-mesh = SubResource("BoxMesh_mi4i8")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=1743743790]
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]

@@ -34,7 +34,7 @@ var display_water_percent: float = 1.0
 var pressure_multi: float
 
 func _ready() -> void:
-	liquid_material = water_tank_storage.get_active_material(0)
+	liquid_material = water_tank_storage.get_active_material(0) as ShaderMaterial
 	
 	SignalBus.consume_water.connect(_consume_water)
 	SignalBus.furnace_ignited.connect(_furnace_ignited)

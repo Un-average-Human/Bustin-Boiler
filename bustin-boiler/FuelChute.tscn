@@ -1,13 +1,7 @@
 [gd_scene format=4 uid="uid://bwm5rhn35avhr"]
 
 [ext_resource type="Script" uid="uid://cqfp5o8lg5ct6" path="res://FuelChute.gd" id="1_g6phn"]
-[ext_resource type="Texture2D" uid="uid://orqya814woi7" path="res://Assets/Interactables/Chute/ChuteModel_PG_VolcanoForge_256.png" id="1_kqjvf"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vr37v"]
-resource_name = "Material.001"
-cull_mode = 2
-albedo_texture = ExtResource("1_kqjvf")
-roughness = 0.5
+[ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="2_g6phn"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_o0xb7"]
 _surfaces = [{
@@ -33,7 +27,6 @@ _surfaces = [{
 "index_count": 168,
 "index_data": PackedByteArray("OAARADkAOAATABEAOgA4ADkAOgA5ADsAPAA6ADsAPAA7AD0APQAQADwAPQASABAAAAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0APgA/AEAAQAAUAD4AQAAWABQAPgBBAD8AQQBCAD8AQQBDAEIAQwAVAEIAQwAXABUARABFAEYARgAYAEQARgAaABgARABHAEUARwBIAEUARwBJAEgASQAZAEgASQAbABkASgBLAEwATAAcAEoATAAeABwASgBNAEsATQBOAEsATQBPAE4ATwAdAE4ATwAfAB0AIAAhACIAIAAjACEAJAAlACYAJgAlACcAJAAoACUAJgAnACkAKgAoACQAKQAnACsAKgArACgAKQArACoALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUA"),
 "lods": [0.34741595, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJgAlACcAJAAoACUAJgAnACkAKgAoACQAKQAnACsAKgArACgAKQArACoALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUA")],
-"material": SubResource("StandardMaterial3D_vr37v"),
 "name": "Material.001",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -65,6 +58,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 4.2000003, 1)
 [node name="Cube_009" type="MeshInstance3D" parent="ChuteModel" unique_id=1287642562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000777483, -1.569936, -0.0014295578)
 mesh = SubResource("ArrayMesh_nu5o4")
+surface_material_override/0 = ExtResource("2_g6phn")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=675879313]
 transform = Transform3D(0.7660445, 0.6427877, 0, -0.6427877, 0.7660445, 0, 0, 0, 1, 2.0141058, 1.9876771, 1)

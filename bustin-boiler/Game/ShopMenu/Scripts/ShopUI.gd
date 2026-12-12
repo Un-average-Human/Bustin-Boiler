@@ -51,19 +51,22 @@ func _reload_prices() -> void:
 		cash_label.text = "CASH: $%.2f" % [Globals.money]
 		total_label.text = "TOTAL: $%.2f" % [total]
 
-
-
 func _order() -> void:
-	var ordered_fuels: Dictionary[FuelInput, int]
-	for fuel in fuel_rows:
-		if fuel.fuel_amount.value > 0:
-			ordered_fuels[fuel.fuel_data] = fuel.fuel_amount.value
-			
-	print(ordered_fuels)
+	var total: int = _get_total_cost()
+	if total > Globals.money:
+		return
 	
-	_hide_shop()
-
-
+	Globals.money -= total
+	order_btn.disabled = true
+	
+	var ordered_fuels: Dictionary[FuelInput, int] = {}
+	for row in fuel_rows:
+		var count: int = int(row.fuel_amount.value)
+		if count > 0:
+			ordered_fuels[row.fuel_data] = count
+	
+	SignalBus.start_next_round.emit()
+	_hide_shop(ordered_fuels)
 
 func _show_shop() -> void:
 	visible = true
@@ -72,16 +75,16 @@ func _show_shop() -> void:
 	tween.tween_property(self, "global_position:y", 0.0, shop_tween_duration)\
 	.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-func _hide_shop() -> void:
+func _hide_shop(ordered_fuels: Dictionary[FuelInput, int]) -> void:
 	var tween = create_tween()
 	tween.tween_property(self, "global_position:y", _get_hidden_y(), shop_tween_duration)\
 	.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	
 	tween.tween_callback(func():
 		visible = false
-		SignalBus.start_next_round.emit()
+		if not ordered_fuels.is_empty():
+			SignalBus.spawn_fuel.emit(ordered_fuels)
 		queue_free())
-
 
 func _get_hidden_y() -> float:
 	return maxf(get_viewport_rect().size.y, paper.size.y) + 50
