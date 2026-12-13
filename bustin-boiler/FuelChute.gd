@@ -16,7 +16,7 @@ func _spawn_fuels(fuels_to_spawn: Dictionary[FuelInput, int]) -> void:
 		for fuels in quantity:
 			var fuel = fuel_object_scene.instantiate() as FuelObject
 			fuel.fuel_data = fuel_data
-			fuel.global_position = target_point.global_position
 			parent_node.add_child(fuel)
+			fuel.global_position = target_point.global_position
 			
 			await get_tree().create_timer(spawn_delay).timeout
