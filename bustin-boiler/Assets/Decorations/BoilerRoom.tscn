@@ -1,0 +1,67 @@
+[gd_scene format=4 uid="uid://1xurjek1ggjv"]
+
+[ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="1_hc3rx"]
+[ext_resource type="ArrayMesh" uid="uid://c1y3odf7wfsq8" path="res://Assets/Decorations/Crates/CrateMesh.tres" id="2_iclqj"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_j1pwq"]
+_surfaces = [{
+"aabb": AABB(-3.4999998, 0, -3.7064998, 7.5999994, 3.6999998, 7.5129995),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgABAAQAAAACAAUAAgAEAAUAAQAGAAQAAQADAAYAAwAAAAcAAAAFAAcAAwAHAAYABAAGAAgABwAFAAkABQAEAAoABAAIAAoABQAKAAkABgALAAgABgAHAAsACwAKAAgABwAJAAsACwAJAAoA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAAOn/AAD//wAAAAAAAP//AAD//wAAAAAAABUAAAD///9fOAAAAP///1/G/wAAAAD/X2QAAAAAAP9fmv8AAAAA/v8VAAAA////////AAD/////AAAAAAAA/v/p/wAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wy7pr"]
+resource_name = "Boiler_Plane_004"
+_surfaces = [{
+"aabb": AABB(-3.4999998, 0, -3.7064998, 7.5999994, 3.6999998, 7.5129995),
+"attribute_data": PackedByteArray("/6bzWqm+hEOpvvNa/6aEQ8WCLnEznX1gxYJ9YDOdLnEunS5xyYJ9YC6dfWDJgi5xyYIuccWCfWDJgn1gxYIucTOdLnEunX1gM519YC6dLnGzP0w4rj9yKrM/ciquP0w4AiFMOP0gcioCIXIq/SBMOK4/TDgCIXIqrj9yKgIhTDj9IEw4sz9yKv0gciqzP0w4LYMYW3idD0Etgw9BeJ0YWw=="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUA"),
+"material": ExtResource("1_hc3rx"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("AAAAAOn//7///wAAAAD/v///AAD///+/AAAAABUA/7////9fxv8AAP////8AAAAA////////AAD///9fOAAAAAAA/19kAP+/AAD+/+n//78AAP7/FQD/vwAA/1+a//+/AAD/X5r/+f/////////5/wAA/v/p//n/////X8b/+f////9fOAAjgAAA/v8VACOA/////wAAI4AAAP9fZAAjgP//AAAAADqAAAD/X2QAOoD///9fOAA6gAAAAAAVADqAAAAAAOn/+f////9fxv/5/wAA/1+a//n///8AAP//+f8AAAAAFQD/vwAA/1+a//+/AAD/X2QA/78AAAAA6f//v///AAD//wAA////XzgAAAD///9fxv8AAP//AAAAAAAAAAD+/+n//z//////AAD/PwAA/v8VAP8//////////z/+//9//v//f/T/BID5//R//z//f/8//3//P/9//z//f/9/AAD/fwAA/38AAP9/AAA3gAAAN4AAADeAAAA3gAAAlu+Tb5fvjW+W75Rvl++Mb4gKgnWBCoF1iQqCdYAKgXX/f1sA/39bAP9/WwD/f1sA/38AAP9/AAD/fwAA/38AAP8//3//P/9//z//f/8//38AAP9/AAD/fwoA+n8FAAqA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_j1pwq")
+
+[node name="BoilerRoom" type="Node3D" unique_id=1472486835]
+
+[node name="Plane_004" type="MeshInstance3D" parent="." unique_id=826729249]
+mesh = SubResource("ArrayMesh_wy7pr")
+
+[node name="Cube_001" type="MeshInstance3D" parent="." unique_id=1555635603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4411151, 0.44737113, -3.164508)
+mesh = ExtResource("2_iclqj")
+
+[node name="Cube_011" type="MeshInstance3D" parent="." unique_id=403251924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.573004, 0.44737098, -3.2450757)
+mesh = ExtResource("2_iclqj")
+
+[node name="Cube_013" type="MeshInstance3D" parent="." unique_id=2099843239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1046572, 0.44737113, -2.4291208)
+mesh = ExtResource("2_iclqj")
+
+[node name="Cube_014" type="MeshInstance3D" parent="." unique_id=1338778250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0462198, 1.1973709, -2.8319528)
+mesh = ExtResource("2_iclqj")
+
+[node name="Cube_018" type="MeshInstance3D" parent="." unique_id=1259408465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8549716, 0.44737113, 2.7826037)
+mesh = ExtResource("2_iclqj")
+
+[node name="Cube_020" type="MeshInstance3D" parent="." unique_id=1856780198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8901565, 0.4473711, 2.4245684)
+mesh = ExtResource("2_iclqj")
+
+[node name="Cube_021" type="MeshInstance3D" parent="." unique_id=1952247557]
+transform = Transform3D(0.98768836, 0, 0.15643448, 0, 1, 0, -0.15643448, 0, 0.98768836, -2.3291075, 1.1973709, 2.6207628)
+mesh = ExtResource("2_iclqj")
