@@ -1,7 +1,7 @@
 extends Control
 class_name GameOverMenu
 
-@export var death_message_label: Label
+@export var death_message_label: RichTextLabel
 @export var quit_btn: Button
 @export var restart_btn: Button
 @export var tween_duration: float = 1.0
@@ -15,12 +15,11 @@ func _ready() -> void:
 	
 	quit_btn.pressed.connect(func(): get_tree().quit())
 	restart_btn.pressed.connect(func():
-		get_tree().change_scene_to_packed(MAIN_SCENE)
-		print("Changing scenes"))
+		get_tree().change_scene_to_packed(MAIN_SCENE))
 
 func show_game_over_menu(message: String):
 	death_message_label.text = message
 	
 	var tween = create_tween()
 	tween.tween_property(self, "global_position", Vector2.ZERO, tween_duration)\
-	.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)

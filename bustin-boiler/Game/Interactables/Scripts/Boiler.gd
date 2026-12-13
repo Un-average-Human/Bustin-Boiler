@@ -105,9 +105,9 @@ func _start_boiler(heat: float, pressure: float, duration: float, _combo_name: S
 	
 	if not game_ended and not round_paused and Globals.current_steam < Globals.target_steam:
 		if ignitions_left <= 0:
-			_game_over("OUT OF IGNITIONS")
+			_game_over("OUT OF IGNITIONS\n[font_size=25]Boring Boss™︎: Upgrade these machines? Ha! With your money maybe. These work like fine wine, a kick and it unjams.[/font_size]")
 		elif not _has_any_fuel():
-			_game_over("OUT OF FUEL")
+			_game_over("OUT OF FUEL\n[font_size=25]Boring Boss™︎: I've already told you! The money is not for your lunch, it's for PROFITS![/font_size]")
 
 func _advance_round() -> void:
 	if game_ended:
@@ -134,7 +134,7 @@ func _start_next_round() -> void:
 	
 	await get_tree().create_timer(1.2).timeout
 	if not game_ended and not round_paused and not burning and not _has_any_fuel():
-		_game_over("OUT OF FUEL")
+		_game_over("OUT OF FUEL\n\n[font_size=25]Boring Boss™︎: I've already told you! The money is not for your lunch, it's for PROFITS![/font_size]")
 
 func _physics_process(delta: float) -> void:
 	if round_paused:
@@ -151,7 +151,7 @@ func _physics_process(delta: float) -> void:
 	current_bar += (bar_rate * current_water_multi) * delta
 	
 	if current_bar >= explosion_bar:
-		_game_over("BOILER OVER-PRESSURISED")
+		_game_over("BOILER OVER-PRESSURISED\n\n[font_size=25]Boring Boss™︎: Again? Seriously? This is the third explosion we had this week and it is NOT my fault.[/font_size]")
 		return
 	
 	var bar_ratio: float = clampf(current_bar / MAX_BAR, 0.0, 1.2)
