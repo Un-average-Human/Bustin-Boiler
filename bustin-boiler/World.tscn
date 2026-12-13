@@ -37,6 +37,9 @@ adjustment_color_correction = SubResource("GradientTexture1D_bah7m")
 [sub_resource type="BoxShape3D" id="BoxShape3D_wygdx"]
 size = Vector3(7.3, 2, 0.2)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_bah7m"]
+size = Vector3(4.0875, 2, 0.2)
+
 [node name="Root" type="Node3D" unique_id=1559963422]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=304232101]
@@ -75,6 +78,10 @@ shape = SubResource("BoxShape3D_wygdx")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6743982, -0.5999756, 1.7650156)
 shape = SubResource("BoxShape3D_wygdx")
 
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=2034608589]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.8256019, -0.5999756, 3.3712654)
+shape = SubResource("BoxShape3D_bah7m")
+
 [node name="Player" parent="." unique_id=897835171 instance=ExtResource("1_c6gwx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
@@ -102,50 +109,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -
 [node name="WaterTank" parent="Interactables" unique_id=1271667483 instance=ExtResource("7_wygdx")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -2.3841858e-07, -1.5, 0)
 
-[node name="CollisionShape3D" parent="Interactables/WaterTank" index="0" unique_id=1065807757]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 2.5, 1.3000001, -1.1364961e-07)
-
-[node name="Cylinder_011" parent="Interactables/WaterTank/WaterTankModel" parent_id_path=PackedInt32Array(1271667483, 168598950) index="1" unique_id=1975054600]
-surface_material_override/0 = null
-
-[node name="WaterTankStorage" parent="Interactables/WaterTank/WaterTankModel" parent_id_path=PackedInt32Array(1271667483, 168598950) index="2" unique_id=615995002]
-surface_material_override/0 = null
-
-[node name="Cylinder_027" parent="Interactables/WaterTank/WaterTankModel" parent_id_path=PackedInt32Array(1271667483, 168598950) index="3" unique_id=714307000]
-surface_material_override/0 = null
-
-[node name="GaugePointer" parent="Interactables/WaterTank/WaterTankModel" parent_id_path=PackedInt32Array(1271667483, 168598950) index="4" unique_id=857635401]
-surface_material_override/0 = null
-
 [node name="Boiler" parent="Interactables" unique_id=632263499 instance=ExtResource("6_p1v5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -4.4703484e-08)
-
-[node name="Cylinder_001" parent="Interactables/Boiler/BoilerModel" parent_id_path=PackedInt32Array(632263499, 542459158) index="0" unique_id=1837343919]
-surface_material_override/0 = null
-
-[node name="Cube_003" parent="Interactables/Boiler/BoilerModel" parent_id_path=PackedInt32Array(632263499, 542459158) index="1" unique_id=755331202]
-surface_material_override/0 = null
-
-[node name="Vert" parent="Interactables/Boiler/BoilerModel" parent_id_path=PackedInt32Array(632263499, 542459158) index="2" unique_id=876454952]
-surface_material_override/0 = null
-
-[node name="Cylinder_020" parent="Interactables/Boiler/BoilerModel" parent_id_path=PackedInt32Array(632263499, 542459158) index="3" unique_id=1359073832]
-surface_material_override/0 = null
-
-[node name="Cylinder" parent="Interactables/Boiler/BoilerModel" parent_id_path=PackedInt32Array(632263499, 542459158) index="4" unique_id=805234832]
-surface_material_override/0 = null
-
-[node name="Cylinder_007" parent="Interactables/Boiler/BoilerModel/Cylinder" index="0" unique_id=1846860669]
-surface_material_override/0 = null
-
-[node name="Cylinder_019" parent="Interactables/Boiler/BoilerModel/Cylinder" index="1" unique_id=1945199191]
-surface_material_override/0 = null
-
-[node name="Cylinder_014" parent="Interactables/Boiler/BoilerModel" parent_id_path=PackedInt32Array(632263499, 542459158) index="5" unique_id=1761713704]
-surface_material_override/0 = null
-
-[node name="GaugePointer" parent="Interactables/Boiler/BoilerModel" parent_id_path=PackedInt32Array(632263499, 542459158) index="6" unique_id=689205679]
-surface_material_override/0 = null
 
 [node name="IgnitionLever" parent="Interactables" unique_id=1890782259 instance=ExtResource("1_2dftf")]
 transform = Transform3D(-0.0028635503, -0.0019257759, -0.99999404, -0.011412611, 0.99993306, -0.0018929782, 0.9999308, 0.011407122, -0.0028853368, 0, -1.5, 0)
@@ -185,8 +150,5 @@ transform = Transform3D(0.8660254, 0.5, 5.856215e-09, -0.5, 0.8660254, 2.1855694
 [node name="Marker3D" parent="Interactables/FuelChute" index="9" unique_id=225446866]
 transform = Transform3D(0.8660254, 0.5, 5.856215e-09, -0.5, 0.8660254, 2.1855694e-08, 5.856215e-09, -2.1855694e-08, 1, 3.7032208, 3.048571, 1)
 
-[editable path="Interactables/Furnace"]
-[editable path="Interactables/WaterTank"]
-[editable path="Interactables/Boiler"]
 [editable path="Interactables/IgnitionLever"]
 [editable path="Interactables/FuelChute"]
