@@ -58,8 +58,11 @@ func _process(delta: float) -> void:
 	
 	if visuals_pivot.rotation_degrees.x >= max_rotation - 2.0 and not has_been_pulled:
 		has_been_pulled = true
+		if pull_sfx:
+			print("Play it dammit")
+			pull_sfx.play()
+			
 		SignalBus.lever_pulled.emit()
-		pull_sfx.play()
 		
 	elif visuals_pivot.rotation_degrees.x < current_max_rotation * 0.5:
 		has_been_pulled = false

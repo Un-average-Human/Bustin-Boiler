@@ -29,8 +29,9 @@ class_name Boiler
 
 @export_group("Animation")
 @export var animation_player: AnimationPlayer
-@export var max_flywheel_speed: float = 5.5
-@export var min_flywheel_speed: float = 0.1
+@export var max_flywheel_speed: float = 7.5
+@export var min_flywheel_speed: float = 1.0
+@export var steam_engine_sfx: AudioStreamPlayer3D
 
 @export var gauge_pointer: Node3D
 @export var max_pointer_rot: float = -135
@@ -124,6 +125,8 @@ func _physics_process(delta: float) -> void:
 	var bar_ratio: float = clampf(current_bar / MAX_BAR, 0.0, 1.2)
 	var target_speed: float = lerpf(min_flywheel_speed, max_flywheel_speed, bar_ratio)
 	animation_player.speed_scale = lerpf(animation_player.speed_scale, target_speed, 5.0 * delta)
+	var target_pitch = 1.0 if not burning else 7.5
+	steam_engine_sfx.pitch_scale = remap(animation_player.speed_scale, min_flywheel_speed, max_flywheel_speed, 1.0, 5.0)
 	
 	if burning:
 		target_speed *= 1.35

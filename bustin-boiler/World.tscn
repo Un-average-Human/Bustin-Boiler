@@ -14,19 +14,19 @@
 offsets = PackedFloat32Array(0, 0.40640393, 0.726601, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.38574496, 0.38574496, 0.38574496, 1, 0.7906404, 0.7906404, 0.7906404, 1, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_bah7m"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fv4w7"]
 gradient = SubResource("Gradient_wygdx")
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2dftf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_bcbcq"]
+[sub_resource type="Sky" id="Sky_fvag4"]
 sky_material = SubResource("ProceduralSkyMaterial_2dftf")
 
 [sub_resource type="Environment" id="Environment_js7pq"]
 background_mode = 1
-sky = SubResource("Sky_bcbcq")
+sky = SubResource("Sky_fvag4")
 ambient_light_source = 2
 ambient_light_color = Color(0.012121176, 0.10744833, 0.25310212, 1)
 tonemap_mode = 4
@@ -37,7 +37,7 @@ volumetric_fog_density = 0.025
 adjustment_enabled = true
 adjustment_brightness = 1.1
 adjustment_saturation = 1.1
-adjustment_color_correction = SubResource("GradientTexture1D_bah7m")
+adjustment_color_correction = SubResource("GradientTexture1D_fv4w7")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kva58"]
 size = Vector3(3.9197266, 2, 0.2)
