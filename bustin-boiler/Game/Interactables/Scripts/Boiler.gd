@@ -58,6 +58,7 @@ const MAX_BAR: float = 11.0
 
 var round_paused: bool = false
 var game_ended: bool = false
+var round_id: int = 0
 
 func _ready() -> void:
 	ignitions_left = max_ignitions
@@ -84,6 +85,7 @@ func _game_over(reason: String) -> void:
 	SignalBus.game_over.emit(reason)
 
 func _start_boiler(heat: float, pressure: float, duration: float, _combo_name: String) -> void:
+	var burn_round: int = round_id
 	ignitions_left -= 1
 	SignalBus.update_ignitions.emit(ignitions_left)
 	
@@ -93,6 +95,9 @@ func _start_boiler(heat: float, pressure: float, duration: float, _combo_name: S
 	burning = true
 	
 	await get_tree().create_timer(duration).timeout
+	
+	if burn_round != round_id:
+		return
 	
 	burning = false
 	active_heat = base_heat
@@ -107,6 +112,7 @@ func _start_boiler(heat: float, pressure: float, duration: float, _combo_name: S
 func _advance_round() -> void:
 	if game_ended:
 		return
+	round_id += 1
 	Globals.money += 6 + (2 * Globals.current_round) + ignitions_left 
 	round_paused = true
 	burning = false

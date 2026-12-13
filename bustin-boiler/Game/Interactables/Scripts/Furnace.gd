@@ -25,6 +25,8 @@ var burning: bool = false
 
 func _ready() -> void:
 	SignalBus.lever_pulled.connect(_ignite_furnace)
+	SignalBus.round_cleared.connect(func(): burning = false)
+	
 	consume_area.body_entered.connect(_fuel_intake)
 
 func _fuel_intake(fuel: Node3D) -> void:
