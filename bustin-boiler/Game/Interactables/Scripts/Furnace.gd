@@ -14,6 +14,9 @@ class_name Furnace
 @export var furnace_tween_duration: float = 0.5
 @export var furnace_door_target_rot: float = -110
 
+const FURNACE_IDLE = preload("uid://dsfg1ss8ss1ji")
+const IGNITING_FURNACE = preload("uid://b6i5pk8oi6eul")
+
 var loaded_fuels: Array[FuelInput] = []
 var fuels_loading: int = 0
 

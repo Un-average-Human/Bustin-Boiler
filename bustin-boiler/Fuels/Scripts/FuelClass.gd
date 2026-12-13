@@ -5,8 +5,8 @@ enum FuelState {SOLID, GAS, LIQUID}
 
 const STATE_MULTIPLIER: Dictionary[FuelState, float] = {
 	FuelState.SOLID: 1.0,
-	FuelState.LIQUID: 1.25,
-	FuelState.GAS: 1.75
+	FuelState.LIQUID: 1.15,
+	FuelState.GAS: 1.25
 }
 
 @export var fuel_name: String

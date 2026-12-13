@@ -155,12 +155,23 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5xjru")
 
-[node name="CRT" type="StaticBody3D" unique_id=314612405]
+[node name="CRT" type="StaticBody3D" unique_id=314612405 node_paths=PackedStringArray("label")]
 script = ExtResource("1_wsrqv")
+label = NodePath("Label3D")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=398027818]
+transform = Transform3D(-0.49999997, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.49999997, -1.1081135, 1.120068, 1.315145)
+pixel_size = 0.0013
+double_sided = false
+texture_filter = 0
+modulate = Color(0, 0.83784014, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Current Round:
+Steam: 000000 / 100009"
+horizontal_alignment = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1843937558]
 transform = Transform3D(0.8660255, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660255, -1.4823365, 0.60189384, 1.0846276)
-visible = false
 shape = SubResource("BoxShape3D_34fja")
 
 [node name="Visuals" type="Node3D" parent="." unique_id=1079013852]
@@ -187,14 +198,3 @@ omni_range = 0.45
 [node name="Plane_008" type="MeshInstance3D" parent="Visuals" unique_id=1390935613]
 transform = Transform3D(0.9848077, 0, -0.1736482, 0, 1, 0, 0.1736482, 0, 0.9848077, -1.2426604, 1.0200679, 1.1268253)
 mesh = SubResource("ArrayMesh_1gbnl")
-
-[node name="Label3D" type="Label3D" parent="." unique_id=398027818]
-transform = Transform3D(-0.49999997, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.49999997, -1.1081135, 1.120068, 1.315145)
-pixel_size = 0.0013
-double_sided = false
-texture_filter = 0
-modulate = Color(0, 0.83784014, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "Current Round:
-Steam: 000000 / 100009"
-horizontal_alignment = 0

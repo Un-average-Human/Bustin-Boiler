@@ -406,6 +406,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4623249, -2.3)
 shape = SubResource("CapsuleShape3D_eu7l1")
 
 [node name="Label3" type="Label" parent="." unique_id=1312468768]
+visible = false
 offset_left = 590.0
 offset_right = 816.0
 offset_bottom = 111.0

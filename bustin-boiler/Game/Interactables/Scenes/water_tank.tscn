@@ -255,6 +255,7 @@ transform = Transform3D(-0.15737873, -0.39939332, 0.9031705, -0.9848078, -0.0044
 can_reverse = true
 
 [node name="Label2" type="Label" parent="." unique_id=1802137536]
+visible = false
 offset_left = 364.0
 offset_right = 590.0
 offset_bottom = 111.0
