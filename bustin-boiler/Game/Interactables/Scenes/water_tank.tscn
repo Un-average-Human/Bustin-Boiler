@@ -240,13 +240,14 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2rpu6")
 
 [node name="WaterTank" type="StaticBody3D" unique_id=1271667483 node_paths=PackedStringArray("water_valve", "gauge_pointer", "water_tank_storage")]
+input_ray_pickable = false
 script = ExtResource("1_cym1s")
 water_valve = NodePath("Valve")
 gauge_pointer = NodePath("WaterTankModel/GaugePointer")
 water_tank_storage = NodePath("WaterTankModel/WaterTankStorage")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1065807757]
-transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 3, 1.3000001, -1.1364961e-07)
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 2.5, 1.3000001, -1.1364961e-07)
 shape = SubResource("CylinderShape3D_baxa7")
 
 [node name="Valve" parent="." unique_id=1449947441 instance=ExtResource("2_cym1s")]

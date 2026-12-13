@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://des11iixtux53" path="res://Game/Interactables/Scenes/Furnace.tscn" id="5_eu7l1"]
 [ext_resource type="PackedScene" uid="uid://bg61ifcy6jtwh" path="res://Game/Interactables/Scenes/Boiler.tscn" id="6_p1v5b"]
 [ext_resource type="PackedScene" uid="uid://bttw550aoreou" path="res://Game/Interactables/Scenes/water_tank.tscn" id="7_wygdx"]
+[ext_resource type="PackedScene" uid="uid://ck3ggb7jdfwxt" path="res://CRT.tscn" id="8_bah7m"]
 
 [sub_resource type="Gradient" id="Gradient_wygdx"]
 offsets = PackedFloat32Array(0, 0.40640393, 0.726601, 1)
@@ -29,6 +30,7 @@ tonemap_mode = 4
 tonemap_exposure = 1.35
 glow_enabled = true
 volumetric_fog_enabled = true
+volumetric_fog_density = 0.075
 adjustment_enabled = true
 adjustment_brightness = 1.1
 adjustment_saturation = 1.1
@@ -36,6 +38,9 @@ adjustment_color_correction = SubResource("GradientTexture1D_bah7m")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wygdx"]
 size = Vector3(7.3, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fv4w7"]
+size = Vector3(5.960669, 2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bah7m"]
 size = Vector3(4.0875, 2, 0.2)
@@ -56,18 +61,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5500001, 0.9499998)
 size = Vector3(7, 0.1, 10)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="World/Room" unique_id=262445698]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015995383, 1, 1.0702081)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015995383, 1, 0.07020807)
 light_color = Color(0.9973243, 0.9999997, 0.74030423, 1)
-light_energy = 0.2
+light_energy = 0.5
 shadow_enabled = true
 shadow_blur = 0.9
 omni_range = 4.5
 
 [node name="StaticBody3D" type="StaticBody3D" parent="World" unique_id=268866385]
+visible = false
 input_ray_pickable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1668350617]
-transform = Transform3D(0.76604456, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, 0.76604456, 1.3256018, -0.5999756, 1.7650156)
+transform = Transform3D(0.76604456, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, 0.76604456, 1.1327655, -0.5999756, 1.994829)
 shape = SubResource("BoxShape3D_wygdx")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1053805851]
@@ -75,8 +81,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32560182, -0.5999756, 3.765
 shape = SubResource("BoxShape3D_wygdx")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=499337443]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.6743982, -0.5999756, 1.7650156)
-shape = SubResource("BoxShape3D_wygdx")
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0916452, -0.5999756, 2.4346812)
+shape = SubResource("BoxShape3D_fv4w7")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=2034608589]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.8256019, -0.5999756, 3.3712654)
@@ -84,9 +90,6 @@ shape = SubResource("BoxShape3D_bah7m")
 
 [node name="Player" parent="." unique_id=897835171 instance=ExtResource("1_c6gwx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-
-[node name="Camera3D2" type="Camera3D" parent="Player" unique_id=959914128]
-transform = Transform3D(-0.76604444, -0.16636568, 0.6208852, 0, 0.9659258, 0.25881904, -0.64278764, 0.1982669, -0.7399421, 0, 0, 0)
 
 [node name="Fuels" type="Node3D" parent="." unique_id=715104069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
@@ -149,6 +152,9 @@ transform = Transform3D(0.8660254, 0.5, 5.856215e-09, -0.5, 0.8660254, 2.1855694
 
 [node name="Marker3D" parent="Interactables/FuelChute" index="9" unique_id=225446866]
 transform = Transform3D(0.8660254, 0.5, 5.856215e-09, -0.5, 0.8660254, 2.1855694e-08, 5.856215e-09, -2.1855694e-08, 1, 3.7032208, 3.048571, 1)
+
+[node name="StaticBody3D" parent="Interactables" unique_id=314612405 instance=ExtResource("8_bah7m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
 
 [editable path="Interactables/IgnitionLever"]
 [editable path="Interactables/FuelChute"]

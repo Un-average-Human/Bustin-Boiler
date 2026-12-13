@@ -13,7 +13,7 @@ class_name Boiler
 ##Valve responsible for releasing pressure.
 @export var release_valve: Valve
 ##How fast the pressure is released.
-@export var vent_rate: float = 2.0
+@export var vent_rate: float = 3.0
 ##How fast pressure rises for a boiler on idle.
 @export var idle_bar_rate: float = 0.025
 ##How fast pressure rises based on burning fuel
@@ -40,7 +40,6 @@ class_name Boiler
 @export var visual_smooth_speed: float = 8.0
 
 var current_steam: float = 0.0
-var current_round: int = 1
 var ignitions_left: int = 3
 
 var water_amount: float = 1.0
@@ -89,7 +88,7 @@ func _start_boiler(heat: float, pressure: float, duration: float, combo_name: St
 	active_pressure = base_pressure
 
 func _advance_round() -> void:
-	Globals.money += 6 + (2 * current_round) + ignitions_left 
+	Globals.money += 6 + (2 * Globals.current_round) + ignitions_left 
 	round_paused = true
 	burning = false
 	current_bar = 0.0
@@ -99,7 +98,7 @@ func _advance_round() -> void:
 	SignalBus.round_cleared.emit()
 
 func _start_next_round() -> void:
-	current_round += 1
+	Globals.current_round += 1
 	current_steam = 0.0
 	current_bar = 0.0
 	target_steam = roundi(target_steam * target_multiplier)
@@ -143,7 +142,7 @@ func _physics_process(delta: float) -> void:
 			_advance_round()
 	
 	$Label3.text = "Round: %s\nSteam: %s / %s\nIgnitions: %s\nBAR: %s / %s" % \
-	[current_round, roundi(current_steam), target_steam, ignitions_left, snappedf(current_bar, 0.1), MAX_BAR]
+	[Globals.current_round, roundi(current_steam), target_steam, ignitions_left, snappedf(current_bar, 0.1), MAX_BAR]
 
 func _process(delta: float) -> void:
 	gauge_pointer.rotation_degrees.x = lerp(gauge_pointer.rotation_degrees.x, remap(current_bar, 0, MAX_BAR, min_pointer_rot, max_pointer_rot), visual_smooth_speed * delta)
