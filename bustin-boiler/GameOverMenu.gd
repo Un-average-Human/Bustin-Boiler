@@ -7,13 +7,16 @@ class_name GameOverMenu
 @export var tween_duration: float = 1.0
 
 var starter_pos: Vector2
+const MAIN_SCENE = preload("uid://cqkju2fs0d2j0")
 
 func _ready() -> void:
 	starter_pos.y = global_position.y - get_viewport_rect().size.y
 	global_position = starter_pos
 	
 	quit_btn.pressed.connect(func(): get_tree().quit())
-	restart_btn.pressed.connect(func(): get_tree().change_scene_to_file("res://World.tscn"))
+	restart_btn.pressed.connect(func():
+		get_tree().change_scene_to_packed(MAIN_SCENE)
+		print("Changing scenes"))
 
 func show_game_over_menu(message: String):
 	death_message_label.text = message

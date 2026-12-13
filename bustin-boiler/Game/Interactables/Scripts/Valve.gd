@@ -24,7 +24,7 @@ func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3,
 		is_spinning = false
 		grabbed = true
 		reverse = true
-		SignalBus.unlock_camera.emit()
+		SignalBus.lock_camera.emit()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if grabbed and event.is_action_released("OpenValve") or can_reverse and event.is_action_released("CloseValve"):

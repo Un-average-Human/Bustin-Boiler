@@ -12,7 +12,7 @@ func _round_interval_manager():
 	SignalBus.lock_camera.emit()
 	
 	var shop: ShopUI = SHOP_SCENE.instantiate()
-	add_child(shop)
+	get_tree().current_scene.add_child(shop)
 	shop._show_shop()
 
 func _start_next_round():
@@ -20,5 +20,5 @@ func _start_next_round():
 
 func _game_over(message: String):
 	var game_over_menu: GameOverMenu = GAME_OVER_SCENE.instantiate()
-	add_child(game_over_menu)
+	get_tree().current_scene.add_child(game_over_menu)
 	game_over_menu.show_game_over_menu(message)
