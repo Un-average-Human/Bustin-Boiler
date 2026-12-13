@@ -14,8 +14,7 @@ class_name Furnace
 @export var furnace_tween_duration: float = 0.5
 @export var furnace_door_target_rot: float = -110
 
-const FURNACE_IDLE = preload("uid://dsfg1ss8ss1ji")
-const IGNITING_FURNACE = preload("uid://b6i5pk8oi6eul")
+@export var ignition_sfx: AudioStreamPlayer3D
 
 var loaded_fuels: Array[FuelInput] = []
 var fuels_loading: int = 0
@@ -44,10 +43,13 @@ func _fuel_intake(fuel: Node3D) -> void:
 		loaded_fuels.append(fuel.fuel_data)
 		SignalBus.furnace_ready.emit(!loaded_fuels.is_empty())
 		fuel.queue_free()
+		ignition_sfx.play()
 
 func _ignite_furnace() -> void:
 	if loaded_fuels.is_empty() or burning:
 		return
+	
+	#print("wheres ma ignition")
 	
 	heat = _get_combo().heat
 	pressure = _get_combo().pressure
@@ -66,6 +68,11 @@ func _ignite_furnace() -> void:
 	loaded_fuels.clear()
 	SignalBus.furnace_ready.emit(false)
 	SignalBus.consume_water.emit(water_consumed)
+	
+	burning = true
+	await get_tree().create_timer(total_duration).timeout
+	burning = false
+
 
 func _get_combo() -> Dictionary:
 	var best: int = 0

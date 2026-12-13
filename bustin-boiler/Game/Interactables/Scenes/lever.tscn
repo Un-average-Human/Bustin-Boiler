@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0w1ow7kjkpwc" path="res://Game/Interactables/Scripts/Lever.gd" id="1_0ohsc"]
 [ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="2_1btnt"]
+[ext_resource type="AudioStream" uid="uid://d2hx0g7cjat7g" path="res://Assets/Interactables/Lever/LeverClank.mp3" id="2_2w60q"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ic0j1"]
 size = Vector3(0.5, 1.5, 0.5)
@@ -114,16 +115,18 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_y70oa")
 
-[node name="AnimatableBody3D" type="AnimatableBody3D" unique_id=1890782259 node_paths=PackedStringArray("visuals_pivot")]
+[node name="AnimatableBody3D" type="AnimatableBody3D" unique_id=1890782259 node_paths=PackedStringArray("visuals_pivot", "pull_sfx")]
 script = ExtResource("1_0ohsc")
 visuals_pivot = NodePath("LeverModel/Cylinder_035/Cylinder_033")
+pull_sfx = NodePath("Clank")
+
+[node name="Clank" type="AudioStreamPlayer3D" parent="." unique_id=130888840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1242639, 0.9060387, 2.124264)
+stream = ExtResource("2_2w60q")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1465646523]
 transform = Transform3D(0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, 0.9396926, -1.1242639, 1.4560385, 2.124264)
 shape = SubResource("BoxShape3D_ic0j1")
-
-[node name="Visuals" type="Node3D" parent="." unique_id=189720065]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
 [node name="LeverModel" type="Node3D" parent="." unique_id=1233635447]
 

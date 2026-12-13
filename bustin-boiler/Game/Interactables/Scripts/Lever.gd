@@ -6,6 +6,7 @@ class_name Lever
 @export var max_rotation: float = 70.0
 @export var jammed_max_rotation: float = 10.0
 @export var smoothing: float = 12.0
+@export var pull_sfx: AudioStreamPlayer3D
 
 var current_max_rotation: float = jammed_max_rotation
 var has_been_pulled: bool = false
@@ -58,6 +59,7 @@ func _process(delta: float) -> void:
 	if visuals_pivot.rotation_degrees.x >= max_rotation - 2.0 and not has_been_pulled:
 		has_been_pulled = true
 		SignalBus.lever_pulled.emit()
+		pull_sfx.play()
 		
 	elif visuals_pivot.rotation_degrees.x < current_max_rotation * 0.5:
 		has_been_pulled = false
