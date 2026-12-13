@@ -9,7 +9,7 @@ var money: float = 5.0
 var current_round: int = 1
 
 func _ready() -> void:
-	SignalBus.game_over.connect(func():
+	SignalBus.game_over.connect(func(_message: String):
 		target_steam = base_target_steam
 		current_steam = 0.0
 		money = 5.0
