@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ck3ggb7jdfwxt"]
 
 [ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="1_0bk2h"]
+[ext_resource type="Texture2D" uid="uid://b6ow1c2x871q3" path="res://Assets/AtlasTexture.png" id="2_34fja"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_34fja"]
 size = Vector3(0.8, 1.3000001, 1.2)
@@ -114,6 +115,11 @@ emission_enabled = true
 emission = Color(1, 0.5764706, 0.14509805, 1)
 emission_energy_multiplier = 4.94
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wsrqv"]
+shading_mode = 0
+albedo_color = Color(0.4724152, 0.47241515, 0.47241515, 1)
+albedo_texture = ExtResource("2_34fja")
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_5xjru"]
 _surfaces = [{
 "aabb": AABB(-0.18992996, -0.21000004, -0.20134664, 0.35613477, 0.42000008, 0.42260087),
@@ -138,7 +144,7 @@ _surfaces = [{
 "index_count": 144,
 "index_data": PackedByteArray("AAABAAIAAAADAAEACQAAAAIACQACAAoAFwADAAAAFwAEAAMAGAAAAAkAGAAXAAAAGQAJAAoAGQAKAAsAGgAYAAkAGgAJABkAGwAEABcAGwAGAAQABQAGABsABQAHAAYACAAFABsAHAAbABcACAAbABwAHAAXABgADgAIABwAHQAcABgADgAcAB0AHQAYABoADwAOAB0ADwAdAA0ADQAdABoAEQAPAA0ADQAaAB4AEQANAB8AHwANAB4AEwARAB8AHgAaABkAEwAfABIAEgAfACAAHwAeACAAEgAgABQAHgAZACEAIAAeACEAIQAZAAsAIQALAAwAIAAhACIAFAAgACIAIgAhAAwAFAAiABUAIgAMABAAFQAiABAAFQAQABYA"),
 "lods": [0.012091036, PackedByteArray("AAABAAIAAAADAAEAAAAEAAMABQAEAAAABQAGAAQABQAHAAYACAAFAAAACQAAAAIACAAAAAkACQACAAoACQAKAAsADAAJAAsADQAIAAkADQAJAAwADgAIAA0ADwAOAA0ADQAMABAAEQAPAA0AEgARAA0AEwARABIAEgANABQAFAANABAAFAAQABUAFQAQABYA")],
-"material": ExtResource("1_0bk2h"),
+"material": SubResource("StandardMaterial3D_wsrqv"),
 "name": "Material.001",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -154,25 +160,37 @@ shadow_mesh = SubResource("ArrayMesh_5xjru")
 transform = Transform3D(0.8660255, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660255, -1.4823365, 0.60189384, 1.0846276)
 shape = SubResource("BoxShape3D_34fja")
 
-[node name="Cube_016" type="MeshInstance3D" parent="." unique_id=2137541717]
+[node name="Visuals" type="Node3D" parent="." unique_id=1079013852]
+
+[node name="Cube_016" type="MeshInstance3D" parent="Visuals" unique_id=2137541717]
 transform = Transform3D(0.9848077, 0, -0.1736482, 0, 1, 0, 0.1736482, 0, 0.9848077, -1.486976, 0.47014284, 1.094677)
 mesh = SubResource("ArrayMesh_syxjy")
 
-[node name="Cube_017" type="MeshInstance3D" parent="." unique_id=935095991]
+[node name="Cube_017" type="MeshInstance3D" parent="Visuals" unique_id=935095991]
 transform = Transform3D(0.9848077, 0, -0.1736482, 0, 1, 0, 0.1736482, 0, 0.9848077, -1.4823364, 0.65189385, 1.0846276)
 mesh = SubResource("ArrayMesh_3bpj0")
 
-[node name="Cylinder_010" type="MeshInstance3D" parent="." unique_id=157527389]
+[node name="Cylinder_010" type="MeshInstance3D" parent="Visuals" unique_id=157527389]
 transform = Transform3D(0.9848077, 0, -0.1736482, 0, 1, 0, 0.1736482, 0, 0.9848077, -1.6369762, 0.8822446, 0.8348695)
 mesh = SubResource("ArrayMesh_xmuts")
 surface_material_override/0 = SubResource("StandardMaterial3D_bses7")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Cylinder_010" unique_id=552569926]
+[node name="OmniLight3D" type="OmniLight3D" parent="Visuals/Cylinder_010" unique_id=552569926]
 transform = Transform3D(1.0000001, 0, -5.9604645e-08, 0, 1, 0, 4.4703484e-08, 0, 1.0000001, 0, 0.15195954, 0)
 light_color = Color(1, 0.8338409, 0.39708343, 1)
 shadow_enabled = true
 omni_range = 0.45
 
-[node name="Plane_008" type="MeshInstance3D" parent="." unique_id=1390935613]
+[node name="Plane_008" type="MeshInstance3D" parent="Visuals" unique_id=1390935613]
 transform = Transform3D(0.9848077, 0, -0.1736482, 0, 1, 0, 0.1736482, 0, 0.9848077, -1.2426604, 1.0200679, 1.1268253)
 mesh = SubResource("ArrayMesh_1gbnl")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=398027818]
+transform = Transform3D(-0.49999997, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.49999997, -1.1017106, 1.120068, 1.3114483)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0, 1, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Current Round:
+Steam: 000000 / 100009"
+horizontal_alignment = 0
