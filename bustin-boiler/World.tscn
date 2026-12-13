@@ -10,6 +10,20 @@
 [ext_resource type="PackedScene" uid="uid://bttw550aoreou" path="res://Game/Interactables/Scenes/water_tank.tscn" id="7_wygdx"]
 [ext_resource type="PackedScene" uid="uid://ck3ggb7jdfwxt" path="res://CRT.tscn" id="8_bah7m"]
 
+[sub_resource type="GDScript" id="GDScript_fv4w7"]
+script/source = "extends Node3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [sub_resource type="Gradient" id="Gradient_wygdx"]
 offsets = PackedFloat32Array(0, 0.40640393, 0.726601, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.38574496, 0.38574496, 0.38574496, 1, 0.7906404, 0.7906404, 0.7906404, 1, 1, 1, 1, 1)
@@ -46,7 +60,7 @@ size = Vector3(3.9197266, 2, 0.2)
 size = Vector3(3.0469239, 2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fv4w7"]
-size = Vector3(5.960669, 2, 0.2)
+size = Vector3(4.2654905, 2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_b2ar6"]
 size = Vector3(1.987146, 2, 0.2)
@@ -55,6 +69,7 @@ size = Vector3(1.987146, 2, 0.2)
 size = Vector3(10, 0.55, 10)
 
 [node name="Root" type="Node3D" unique_id=1559963422]
+script = SubResource("GDScript_fv4w7")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=304232101]
 environment = SubResource("Environment_js7pq")
@@ -74,7 +89,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.598739, -0.5999756, 3.7650
 shape = SubResource("BoxShape3D_f5c0m")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=499337443]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0916452, -0.5999756, 2.4346812)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0916452, -0.5999756, 1.5870919)
 shape = SubResource("BoxShape3D_fv4w7")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=2034608589]

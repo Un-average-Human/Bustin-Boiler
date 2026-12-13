@@ -16,3 +16,4 @@ signal spawn_fuel(fuel_list: Dictionary[FuelInput, int])
 
 signal round_cleared
 signal start_next_round
+signal game_over(message: String)

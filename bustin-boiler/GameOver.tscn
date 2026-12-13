@@ -1,0 +1,236 @@
+[gd_scene format=3 uid="uid://cd6ygrnp4gjm6"]
+
+[ext_resource type="FontFile" uid="uid://8ua0t3swqm0s" path="res://Game/ShopMenu/Assets/SpecialElite-Regular.ttf" id="1_40baj"]
+[ext_resource type="Script" uid="uid://stn5p3fbp502" path="res://GameOverMenu.gd" id="1_a1htc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4g1ep"]
+bg_color = Color(0.14911401, 0.14911404, 0.14911401, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40baj"]
+bg_color = Color(0.22959322, 0.22959325, 0.22959319, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 0.8862745, 0, 1)
+
+[sub_resource type="Theme" id="Theme_a1htc"]
+Panel/styles/panel = SubResource("StyleBoxFlat_4g1ep")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_40baj")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_eksk4"]
+frequency = 0.04
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xl4ts"]
+width = 64
+noise = SubResource("FastNoiseLite_eksk4")
+
+[sub_resource type="LabelSettings" id="LabelSettings_a1htc"]
+font = ExtResource("1_40baj")
+font_size = 35
+font_color = Color(1, 0.8862745, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eksk4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xl4ts"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jywu3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3y56u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ua7od"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3fonj"]
+
+[node name="Control" type="Control" unique_id=2049023855 node_paths=PackedStringArray("death_message_label", "quit_btn", "restart_btn")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a1htc")
+death_message_label = NodePath("Panel/VBoxContainer/HBoxContainer/Label")
+quit_btn = NodePath("Panel/VBoxContainer/HBoxContainer4/Button")
+restart_btn = NodePath("Panel/VBoxContainer/HBoxContainer3/Button")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=508649592]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_a1htc")
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1990461904]
+self_modulate = Color(1, 1, 1, 0.015686275)
+layout_mode = 2
+texture = SubResource("NoiseTexture2D_xl4ts")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1362015309]
+z_index = 1
+custom_minimum_size = Vector2(1000, 600)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=2074670219]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1631001717]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+
+[node name="Label3" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1053653578]
+layout_mode = 2
+size_flags_horizontal = 3
+label_settings = SubResource("LabelSettings_a1htc")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=218653227]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "DEATH MESSAGE GOES HERE"
+label_settings = SubResource("LabelSettings_a1htc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1135249865]
+layout_mode = 2
+size_flags_horizontal = 3
+label_settings = SubResource("LabelSettings_a1htc")
+horizontal_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Panel/VBoxContainer/HBoxContainer" unique_id=2104059045]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=903845544]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=1791867368]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=1612083802]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel2" type="Panel" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=43874270]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1294543427]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=1488540809]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=287276061]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="Button" type="Button" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=2078993940]
+custom_minimum_size = Vector2(400, 75)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.8862745, 0, 1)
+theme_override_fonts/font = ExtResource("1_40baj")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_eksk4")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xl4ts")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_jywu3")
+text = "Restart"
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=1169806550]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="Panel2" type="Panel" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=982278185]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1138788595]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="Panel/VBoxContainer/HBoxContainer4" unique_id=328751201]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/HBoxContainer4" unique_id=1980482656]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="Button" type="Button" parent="Panel/VBoxContainer/HBoxContainer4" unique_id=659768006]
+custom_minimum_size = Vector2(400, 75)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.8862745, 0, 1)
+theme_override_fonts/font = ExtResource("1_40baj")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3y56u")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ua7od")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3fonj")
+text = "Quit"
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer4" unique_id=1983877689]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="Panel2" type="Panel" parent="Panel/VBoxContainer/HBoxContainer4" unique_id=685250470]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=322360355]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 10.0
+offset_right = 151.0
+offset_bottom = 638.0
+color = Color(0.17211533, 0.1721153, 0.1721153, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1521014467]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8689236
+anchor_top = 0.015432099
+anchor_right = 0.9592014
+anchor_bottom = 0.9845679
+offset_right = -4.0
+color = Color(0.17211533, 0.1721153, 0.1721153, 1)
+metadata/_edit_use_anchors_ = true
