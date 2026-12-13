@@ -116,7 +116,6 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(150, 100)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "ROUND 1"
 label_settings = SubResource("LabelSettings_hh2l5")
 horizontal_alignment = 1
 vertical_alignment = 1

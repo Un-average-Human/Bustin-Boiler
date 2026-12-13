@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b6ow1c2x871q3" path="res://Assets/AtlasTexture.png" id="4_tt3xa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f8tgt"]
-size = Vector3(1.1, 1.3624268, 1)
+size = Vector3(1.3000001, 1.3624268, 0.7)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_o8xkl"]
 radius = 0.668
@@ -105,7 +105,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8000001, 0, 0)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1623820648]
-transform = Transform3D(0.9396925, 0, -0.3420201, 0, 1, 0, 0.3420201, 0, 0.9396925, -0.18707776, 0.7, 1.3685534)
+transform = Transform3D(0.9396925, 0, -0.3420201, 0, 1, 0, 0.3420201, 0, 0.9396925, -0.1444115, 0.7, 1.5437093)
 shape = SubResource("BoxShape3D_f8tgt")
 
 [node name="TargetPoint" type="Marker3D" parent="." unique_id=747540894]
@@ -119,7 +119,7 @@ shadow_enabled = true
 shadow_caster_mask = 4294966274
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TargetPoint" unique_id=1110555954]
-transform = Transform3D(1.0000001, 0, 1.7763568e-15, 1.6543612e-23, -4.371139e-08, 1, 0, -1.0000001, -4.3711395e-08, -1.1222437e-07, 0.025458213, -0.1101564)
+transform = Transform3D(1.0000001, 0, 1.7763568e-15, 1.6543612e-23, -4.371139e-08, 1, 0, -1.0000001, -4.3711395e-08, -1.1269003e-07, 0.025458213, -0.09612292)
 mesh = SubResource("CapsuleMesh_o8xkl")
 surface_material_override/0 = SubResource("StandardMaterial3D_vug5b")
 

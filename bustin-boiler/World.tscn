@@ -39,14 +39,17 @@ adjustment_brightness = 1.1
 adjustment_saturation = 1.1
 adjustment_color_correction = SubResource("GradientTexture1D_bah7m")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_wygdx"]
-size = Vector3(7.3, 2, 0.2)
+[sub_resource type="BoxShape3D" id="BoxShape3D_kva58"]
+size = Vector3(3.9197266, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f5c0m"]
+size = Vector3(3.0469239, 2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fv4w7"]
 size = Vector3(5.960669, 2, 0.2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_bah7m"]
-size = Vector3(4.0875, 2, 0.2)
+[sub_resource type="BoxShape3D" id="BoxShape3D_b2ar6"]
+size = Vector3(1.987146, 2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fvag4"]
 size = Vector3(10, 0.55, 10)
@@ -63,27 +66,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 input_ray_pickable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1668350617]
-transform = Transform3D(0.76604456, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, 0.76604456, 1.1327655, -0.5999756, 1.994829)
-shape = SubResource("BoxShape3D_wygdx")
+transform = Transform3D(0.76604456, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, 0.76604456, -0.533157, -0.5999756, 0.5969542)
+shape = SubResource("BoxShape3D_kva58")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1053805851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32560182, -0.5999756, 3.7650156)
-shape = SubResource("BoxShape3D_wygdx")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.598739, -0.5999756, 3.7650156)
+shape = SubResource("BoxShape3D_f5c0m")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=499337443]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0916452, -0.5999756, 2.4346812)
 shape = SubResource("BoxShape3D_fv4w7")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=2034608589]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.8256019, -0.5999756, 3.3712654)
-shape = SubResource("BoxShape3D_bah7m")
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.8256018, -0.5999756, 2.7360542)
+shape = SubResource("BoxShape3D_b2ar6")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1238932947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7746094, 0.9499998)
 shape = SubResource("BoxShape3D_fvag4")
 
 [node name="BoilerRoom" parent="World" unique_id=1472486835 instance=ExtResource("1_fv4w7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="World" unique_id=262445698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015995383, 1.9723468, 0.07020807)
@@ -123,42 +126,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -4.4703484e-08)
 transform = Transform3D(-0.0028635503, -0.0019257759, -0.99999404, -0.011412611, 0.99993306, -0.0018929782, 0.9999308, 0.011407122, -0.0028853368, 0, -1.5, 0)
 
 [node name="FuelChute" parent="Interactables" unique_id=1651215889 node_paths=PackedStringArray("parent_node") instance=ExtResource("2_bcbcq")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, -0.25)
 fuel_object_scene = ExtResource("4_js7pq")
 parent_node = NodePath("../../Fuels")
 
-[node name="ChuteModel" parent="Interactables/FuelChute" index="0" unique_id=128521104]
-transform = Transform3D(0.8660254, 0.5, 5.856215e-09, -0.5, 0.8660254, 2.1855694e-08, 5.856215e-09, -2.1855694e-08, 1, 4.2532206, 4.0011992, 0.99999994)
-
-[node name="CollisionShape3D5" parent="Interactables/FuelChute" index="1" unique_id=675879313]
-transform = Transform3D(0.34202015, 0.93969274, 5.856215e-09, -0.93969274, 0.34202015, 2.1855694e-08, 1.8534694e-08, -1.2978132e-08, 1, 2.7262623, 2.3282182, 1)
-
-[node name="CollisionShape3D6" parent="Interactables/FuelChute" index="2" unique_id=895036793]
-transform = Transform3D(-0.98480785, -0.17364827, 6.9854124e-08, -0.17364827, 0.98480785, -6.556708e-08, -5.740728e-08, -7.670102e-08, -1, 3.5922878, 1.8282182, 0.99999994)
-
-[node name="CollisionShape3D7" parent="Interactables/FuelChute" index="3" unique_id=847349761]
-transform = Transform3D(-0.32139376, 0.38302228, 0.8660254, -0.5566706, 0.6634139, -0.5, -0.7660445, -0.6427877, 1.369904e-07, 3.159275, 2.0782182, 1.5)
-
-[node name="CollisionShape3D8" parent="Interactables/FuelChute" index="4" unique_id=1848754273]
-transform = Transform3D(-0.321394, 0.38302213, -0.8660254, -0.5566704, 0.66341406, 0.5, 0.7660445, 0.6427877, -2.244132e-07, 3.159275, 2.0782182, 0.49999997)
-
-[node name="CollisionShape3D2" parent="Interactables/FuelChute" index="5" unique_id=242986176]
-transform = Transform3D(0.8660254, 0.5, 5.856215e-09, -0.5, 0.8660254, 2.1855694e-08, 5.856215e-09, -2.1855694e-08, 1, 4.031329, 2.9168723, 0.99999994)
-
-[node name="CollisionShape3D9" parent="Interactables/FuelChute" index="6" unique_id=1443076676]
-transform = Transform3D(0.8660254, 0.5, 5.856215e-09, -0.5, 0.8660254, 2.1855694e-08, 5.856215e-09, -2.1855694e-08, 1, 3.4251115, 3.2668724, 0.99999994)
-
-[node name="CollisionShape3D3" parent="Interactables/FuelChute" index="7" unique_id=1182184650]
-transform = Transform3D(0.8660254, 0.5, 5.856215e-09, -0.5, 0.8660254, 2.1855694e-08, 5.856215e-09, -2.1855694e-08, 1, 3.7282207, 3.0918722, 0.65)
-
-[node name="CollisionShape3D4" parent="Interactables/FuelChute" index="8" unique_id=2096898519]
-transform = Transform3D(0.8660254, 0.5, 5.856215e-09, -0.5, 0.8660254, 2.1855694e-08, 5.856215e-09, -2.1855694e-08, 1, 3.7282207, 3.0918722, 1.35)
-
-[node name="Marker3D" parent="Interactables/FuelChute" index="9" unique_id=225446866]
-transform = Transform3D(0.8660254, 0.5, 5.856215e-09, -0.5, 0.8660254, 2.1855694e-08, 5.856215e-09, -2.1855694e-08, 1, 3.7032208, 3.048571, 1)
-
 [node name="StaticBody3D" parent="Interactables" unique_id=314612405 instance=ExtResource("8_bah7m")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
-
-[editable path="Interactables/IgnitionLever"]
-[editable path="Interactables/FuelChute"]

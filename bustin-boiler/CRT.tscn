@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ck3ggb7jdfwxt"]
 
 [ext_resource type="Material" uid="uid://cckgm1c2wwx6w" path="res://Assets/GlobalMaterial.tres" id="1_0bk2h"]
+[ext_resource type="Script" uid="uid://wffsg67w548s" path="res://MonitorCRT.gd" id="1_wsrqv"]
 [ext_resource type="Texture2D" uid="uid://b6ow1c2x871q3" path="res://Assets/AtlasTexture.png" id="2_34fja"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_34fja"]
@@ -117,7 +118,7 @@ emission_energy_multiplier = 4.94
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wsrqv"]
 shading_mode = 0
-albedo_color = Color(0.4724152, 0.47241515, 0.47241515, 1)
+albedo_color = Color(0, 0.32707372, 4.813075e-08, 1)
 albedo_texture = ExtResource("2_34fja")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_5xjru"]
@@ -154,10 +155,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5xjru")
 
-[node name="StaticBody3D" type="StaticBody3D" unique_id=314612405]
+[node name="CRT" type="StaticBody3D" unique_id=314612405]
+script = ExtResource("1_wsrqv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1843937558]
 transform = Transform3D(0.8660255, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660255, -1.4823365, 0.60189384, 1.0846276)
+visible = false
 shape = SubResource("BoxShape3D_34fja")
 
 [node name="Visuals" type="Node3D" parent="." unique_id=1079013852]
@@ -186,10 +189,11 @@ transform = Transform3D(0.9848077, 0, -0.1736482, 0, 1, 0, 0.1736482, 0, 0.98480
 mesh = SubResource("ArrayMesh_1gbnl")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=398027818]
-transform = Transform3D(-0.49999997, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.49999997, -1.1017106, 1.120068, 1.3114483)
+transform = Transform3D(-0.49999997, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.49999997, -1.1081135, 1.120068, 1.315145)
 pixel_size = 0.0013
 double_sided = false
-modulate = Color(0, 1, 0, 1)
+texture_filter = 0
+modulate = Color(0, 0.83784014, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
 text = "Current Round:
 Steam: 000000 / 100009"

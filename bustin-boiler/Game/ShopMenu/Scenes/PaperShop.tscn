@@ -102,5 +102,3 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ip2iy")
-
-[editable path="Shop/FuelShop/Paper"]

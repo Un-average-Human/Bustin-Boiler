@@ -9,6 +9,6 @@ fuel_name = "Timber"
 description = "Timber is cheap, however it is not as efficient as other fuels, due to its tendency to burn faster and not generate as much heat."
 fuel_mesh = ExtResource("1_iga7k")
 price = 1.0
-burn_duration = 8.0
+burn_duration = 10.0
 base_heat = 10.0
 metadata/_custom_type_script = "uid://bciobaql15b13"
