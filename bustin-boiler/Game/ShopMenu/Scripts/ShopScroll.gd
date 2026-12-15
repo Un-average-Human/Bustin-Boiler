@@ -1,8 +1,9 @@
 extends ScrollContainer
+class_name MouseScrollContainer
 
 @export var scroll_speed: float = 500
-@export var up_area: ColorRect
-@export var down_area: ColorRect
+@export var up_area: Control
+@export var down_area: Control
 
 var scroll_dir: float
 

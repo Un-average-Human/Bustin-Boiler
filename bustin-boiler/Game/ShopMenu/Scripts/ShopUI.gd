@@ -27,7 +27,7 @@ func _add_fuel_buttons() -> void:
 	for fuel in available_fuels:
 		var row: FuelButton = fuel_button_scn.instantiate()
 		fuel_btn_container.add_child(row)
-		fuel_btn_container.move_child(row, total_label.get_index() - 2)
+		fuel_btn_container.move_child(row, total_label.get_index() - 1)
 		row.set_button_up(fuel)
 		
 		row.fuel_amount.value_changed.connect(func(_v): _reload_prices())

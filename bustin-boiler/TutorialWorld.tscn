@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://by8ug4cm0ge3t"]
+
+[ext_resource type="Script" uid="uid://c4hhpyo6wdbdv" path="res://TutorialManager.gd" id="1_inu6q"]
+[ext_resource type="PackedScene" uid="uid://1xurjek1ggjv" path="res://Assets/Decorations/BoilerRoom.tscn" id="1_rdbqg"]
+[ext_resource type="PackedScene" uid="uid://6s630kscoagf" path="res://Player/PlayerScene.tscn" id="2_inu6q"]
+[ext_resource type="PackedScene" uid="uid://dbyy2e7uk3g1c" path="res://Fuels/Fuel.tscn" id="3_seyxk"]
+[ext_resource type="PackedScene" uid="uid://des11iixtux53" path="res://Game/Interactables/Scenes/Furnace.tscn" id="4_04oi7"]
+[ext_resource type="PackedScene" uid="uid://bttw550aoreou" path="res://Game/Interactables/Scenes/water_tank.tscn" id="5_15qv6"]
+[ext_resource type="PackedScene" uid="uid://bg61ifcy6jtwh" path="res://Game/Interactables/Scenes/Boiler.tscn" id="6_3ixfa"]
+[ext_resource type="PackedScene" uid="uid://bxgdarcq7l2x7" path="res://Game/Interactables/Scenes/lever.tscn" id="7_0ty0t"]
+[ext_resource type="PackedScene" uid="uid://bwm5rhn35avhr" path="res://FuelChute.tscn" id="8_i6xql"]
+[ext_resource type="PackedScene" uid="uid://ck3ggb7jdfwxt" path="res://CRT.tscn" id="9_s2qan"]
+
+[sub_resource type="Gradient" id="Gradient_wygdx"]
+offsets = PackedFloat32Array(0, 0.40640393, 0.726601, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.38574496, 0.38574496, 0.38574496, 1, 0.7906404, 0.7906404, 0.7906404, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fv4w7"]
+gradient = SubResource("Gradient_wygdx")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2dftf"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_fvag4"]
+sky_material = SubResource("ProceduralSkyMaterial_2dftf")
+
+[sub_resource type="Environment" id="Environment_js7pq"]
+background_mode = 1
+sky = SubResource("Sky_fvag4")
+ambient_light_source = 2
+ambient_light_color = Color(0.012121176, 0.10744833, 0.25310212, 1)
+tonemap_mode = 4
+tonemap_exposure = 1.35
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.025
+adjustment_enabled = true
+adjustment_brightness = 1.1
+adjustment_saturation = 1.1
+adjustment_color_correction = SubResource("GradientTexture1D_fv4w7")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kva58"]
+size = Vector3(3.9197266, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f5c0m"]
+size = Vector3(3.0469239, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fv4w7"]
+size = Vector3(4.2654905, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b2ar6"]
+size = Vector3(1.987146, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fvag4"]
+size = Vector3(10, 0.55, 10)
+
+[node name="Root" type="Node3D" unique_id=1559963422]
+script = ExtResource("1_inu6q")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=304232101]
+environment = SubResource("Environment_js7pq")
+
+[node name="World" type="Node3D" parent="." unique_id=162568493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="World" unique_id=268866385]
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1668350617]
+transform = Transform3D(0.76604456, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, 0.76604456, -0.533157, -0.5999756, 0.5969542)
+shape = SubResource("BoxShape3D_kva58")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1053805851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.598739, -0.5999756, 3.7650156)
+shape = SubResource("BoxShape3D_f5c0m")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=499337443]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0916452, -0.5999756, 1.5870919)
+shape = SubResource("BoxShape3D_fv4w7")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=2034608589]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.8256018, -0.5999756, 2.7360542)
+shape = SubResource("BoxShape3D_b2ar6")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1238932947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7746094, 0.9499998)
+shape = SubResource("BoxShape3D_fvag4")
+
+[node name="BoilerRoom" parent="World" unique_id=1472486835 instance=ExtResource("1_rdbqg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
+
+[node name="OmniLight3D" type="SpotLight3D" parent="World" unique_id=639908584]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.015995383, 1.9723468, 0.07020807)
+light_color = Color(1, 0.7828383, 0.50135905, 1)
+shadow_enabled = true
+shadow_blur = 0.9
+spot_angle = 60.0
+
+[node name="Player" parent="." unique_id=897835171 instance=ExtResource("2_inu6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Fuels" type="Node3D" parent="." unique_id=715104069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
+
+[node name="Fuel" parent="Fuels" unique_id=1578380274 instance=ExtResource("3_seyxk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5, 2)
+
+[node name="Fuel2" parent="Fuels" unique_id=635711290 instance=ExtResource("3_seyxk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 2)
+
+[node name="Fuel3" parent="Fuels" unique_id=319215250 instance=ExtResource("3_seyxk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.5, 2)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1329343237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Furnace" parent="Interactables" unique_id=610905850 instance=ExtResource("4_04oi7")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
+
+[node name="WaterTank" parent="Interactables" unique_id=1271667483 instance=ExtResource("5_15qv6")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -2.3841858e-07, -1.5, 0)
+
+[node name="Boiler" parent="Interactables" unique_id=632263499 instance=ExtResource("6_3ixfa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -4.4703484e-08)
+
+[node name="IgnitionLever" parent="Interactables" unique_id=1890782259 instance=ExtResource("7_0ty0t")]
+transform = Transform3D(-0.0028635503, -0.0019257759, -0.99999404, -0.011412611, 0.99993306, -0.0018929782, 0.9999308, 0.011407122, -0.0028853368, 0, -1.5, 0)
+
+[node name="FuelChute" parent="Interactables" unique_id=1651215889 node_paths=PackedStringArray("parent_node") instance=ExtResource("8_i6xql")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, -0.25)
+fuel_object_scene = ExtResource("3_seyxk")
+parent_node = NodePath("../../Fuels")
+
+[node name="StaticBody3D" parent="Interactables" unique_id=314612405 instance=ExtResource("9_s2qan")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)

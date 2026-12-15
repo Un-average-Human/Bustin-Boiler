@@ -66,6 +66,9 @@ layout_mode = 2
 mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
+[node name="TextureRect3" parent="Shop/FuelShop/Paper" index="0" unique_id=971470560]
+expand_mode = 1
+
 [node name="BottomSpacer" type="Control" parent="Shop/FuelShop" unique_id=1737105511]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
@@ -102,3 +105,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ip2iy")
+
+[editable path="Shop/FuelShop/Paper"]

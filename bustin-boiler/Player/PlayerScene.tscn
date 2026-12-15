@@ -2,24 +2,26 @@
 
 [ext_resource type="Script" uid="uid://cb84ujsn7ty6d" path="res://Player/Player.gd" id="1_whk2q"]
 
-[node name="Player" type="Node3D" unique_id=897835171 node_paths=PackedStringArray("player_camera", "left_area", "right_area")]
+[node name="Player" type="Node3D" unique_id=897835171 node_paths=PackedStringArray("player_camera", "left_area", "right_area", "top_area", "bottom_area")]
 script = ExtResource("1_whk2q")
 player_camera = NodePath("Camera3D")
 left_area = NodePath("CanvasLayer/LeftArea")
 right_area = NodePath("CanvasLayer/RightArea")
+top_area = NodePath("CanvasLayer/TopArea")
+bottom_area = NodePath("CanvasLayer/BottomArea")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=487079071]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 2.9802322e-08, 0, -2.9802322e-08, 1.0000001, 0, 0, 0)
 current = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1683076996]
+visible = false
 
 [node name="LeftArea" type="ColorRect" parent="CanvasLayer" unique_id=1674734131]
 anchors_preset = -1
 anchor_right = 0.055555556
 anchor_bottom = 1.0
-mouse_filter = 1
-color = Color(1, 1, 1, 0)
+mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="RightArea" type="ColorRect" parent="CanvasLayer" unique_id=1690603086]
@@ -27,6 +29,60 @@ anchors_preset = -1
 anchor_left = 0.9444444
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 1
-color = Color(1, 1, 1, 0)
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TopArea" type="ColorRect" parent="CanvasLayer" unique_id=159574554]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.09876543
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BottomArea" type="ColorRect" parent="CanvasLayer" unique_id=631569997]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.09876543
+offset_top = 584.0
+offset_bottom = 584.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="LeftArea" type="ColorRect" parent="." unique_id=2060443140]
+anchors_preset = -1
+anchor_top = 0.19753087
+anchor_right = 0.055555556
+anchor_bottom = 0.79012346
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3137255)
+metadata/_edit_use_anchors_ = true
+
+[node name="RightArea" type="ColorRect" parent="." unique_id=155906813]
+anchors_preset = -1
+anchor_left = 0.9444444
+anchor_top = 0.19753087
+anchor_right = 1.0
+anchor_bottom = 0.79012346
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3137255)
+metadata/_edit_use_anchors_ = true
+
+[node name="TopArea" type="ColorRect" parent="." unique_id=724978818]
+anchors_preset = -1
+anchor_left = 0.33333334
+anchor_right = 0.6666667
+anchor_bottom = 0.09876543
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3137255)
+metadata/_edit_use_anchors_ = true
+
+[node name="BottomArea" type="ColorRect" parent="." unique_id=1783587856]
+anchors_preset = -1
+anchor_left = 0.33333334
+anchor_right = 0.6666667
+anchor_bottom = 0.09876543
+offset_top = 584.0
+offset_bottom = 584.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3137255)
 metadata/_edit_use_anchors_ = true

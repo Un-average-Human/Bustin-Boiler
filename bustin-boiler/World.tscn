@@ -10,20 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://bttw550aoreou" path="res://Game/Interactables/Scenes/water_tank.tscn" id="7_wygdx"]
 [ext_resource type="PackedScene" uid="uid://ck3ggb7jdfwxt" path="res://CRT.tscn" id="8_bah7m"]
 
-[sub_resource type="GDScript" id="GDScript_fv4w7"]
-script/source = "extends Node3D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [sub_resource type="Gradient" id="Gradient_wygdx"]
 offsets = PackedFloat32Array(0, 0.40640393, 0.726601, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.38574496, 0.38574496, 0.38574496, 1, 0.7906404, 0.7906404, 0.7906404, 1, 1, 1, 1, 1)
@@ -69,7 +55,6 @@ size = Vector3(1.987146, 2, 0.2)
 size = Vector3(10, 0.55, 10)
 
 [node name="Root" type="Node3D" unique_id=1559963422]
-script = SubResource("GDScript_fv4w7")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=304232101]
 environment = SubResource("Environment_js7pq")
@@ -96,19 +81,19 @@ shape = SubResource("BoxShape3D_fv4w7")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.8256018, -0.5999756, 2.7360542)
 shape = SubResource("BoxShape3D_b2ar6")
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1238932947]
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=2044452575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7746094, 0.9499998)
 shape = SubResource("BoxShape3D_fvag4")
 
 [node name="BoilerRoom" parent="World" unique_id=1472486835 instance=ExtResource("1_fv4w7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="World" unique_id=262445698]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015995383, 1.9723468, 0.07020807)
-light_color = Color(0.9973243, 0.9999997, 0.74030423, 1)
-light_energy = 0.5
+[node name="OmniLight3D" type="SpotLight3D" parent="World" unique_id=639908584]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.015995383, 1.9723468, 0.07020807)
+light_color = Color(1, 0.7828383, 0.50135905, 1)
 shadow_enabled = true
 shadow_blur = 0.9
+spot_angle = 60.0
 
 [node name="Player" parent="." unique_id=897835171 instance=ExtResource("1_c6gwx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
