@@ -7,9 +7,9 @@ extends Node3D
 @export var bottom_area: ColorRect
 
 @export var max_angle := Vector2(140, 30)
-@export var min_angle := Vector2(-70, -15)
-@export var camera_speed := 100.0
-@export var smoothing := 10.0
+@export var min_angle := Vector2(-140, -15)
+@export var camera_speed := 150.0
+@export var smoothing := 20.0
 
 var is_rot_locked: bool
 var speed := Vector2.ZERO
@@ -38,13 +38,20 @@ func _get_dir() -> Vector2:
 	var mouse := get_viewport().get_mouse_position()
 	var dir := Vector2.ZERO
 	
-	if left_area.get_global_rect().has_point(mouse):
-		dir.x += 1.0
-	if right_area.get_global_rect().has_point(mouse):
-		dir.x -= 1.0
-	if top_area.get_global_rect().has_point(mouse):
-		dir.y += 1.0
-	if bottom_area.get_global_rect().has_point(mouse):
-		dir.y -= 1.0
+	var left := left_area.get_global_rect()
+	if left.has_point(mouse):
+		dir.x += remap(mouse.x, left.end.x, left.position.x, 0.0, 1.0)
+	
+	var right := right_area.get_global_rect()
+	if right.has_point(mouse):
+		dir.x -= remap(mouse.x, right.position.x, right.end.x, 0.0, 1.0)
+	
+	var top := top_area.get_global_rect()
+	if top.has_point(mouse):
+		dir.y += remap(mouse.y, top.end.y, top.position.y, 0.0, 1.0)
+	
+	var bottom := bottom_area.get_global_rect()
+	if bottom.has_point(mouse):
+		dir.y -= remap(mouse.y, bottom.position.y, bottom.end.y, 0.0, 1.0)
 	
 	return dir

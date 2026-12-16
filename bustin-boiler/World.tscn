@@ -33,23 +33,22 @@ tonemap_mode = 4
 tonemap_exposure = 1.35
 glow_enabled = true
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.025
 adjustment_enabled = true
 adjustment_brightness = 1.1
 adjustment_saturation = 1.1
 adjustment_color_correction = SubResource("GradientTexture1D_fv4w7")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kva58"]
-size = Vector3(3.9197266, 2, 0.2)
+size = Vector3(3, 2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f5c0m"]
-size = Vector3(3.0469239, 2, 0.2)
+size = Vector3(2.4, 2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fv4w7"]
 size = Vector3(4.2654905, 2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_b2ar6"]
-size = Vector3(1.987146, 2, 0.2)
+size = Vector3(2.5, 2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fvag4"]
 size = Vector3(10, 0.55, 10)
@@ -66,11 +65,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 input_ray_pickable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1668350617]
-transform = Transform3D(0.76604456, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, 0.76604456, -0.533157, -0.5999756, 0.5969542)
+transform = Transform3D(0.76604456, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, 0.76604456, -0.8854328, -0.5999756, 0.30135977)
 shape = SubResource("BoxShape3D_kva58")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=1053805851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.598739, -0.5999756, 3.7650156)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9222009, -0.5999756, 3.7650156)
 shape = SubResource("BoxShape3D_f5c0m")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=499337443]
@@ -78,7 +77,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0
 shape = SubResource("BoxShape3D_fv4w7")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=2034608589]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.8256018, -0.5999756, 2.7360542)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.32560182, -0.5999756, 2.4796271)
 shape = SubResource("BoxShape3D_b2ar6")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="World/StaticBody3D" unique_id=2044452575]
