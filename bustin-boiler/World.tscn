@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bg61ifcy6jtwh" path="res://Game/Interactables/Scenes/Boiler.tscn" id="6_p1v5b"]
 [ext_resource type="PackedScene" uid="uid://bttw550aoreou" path="res://Game/Interactables/Scenes/water_tank.tscn" id="7_wygdx"]
 [ext_resource type="PackedScene" uid="uid://ck3ggb7jdfwxt" path="res://CRT.tscn" id="8_bah7m"]
+[ext_resource type="PackedScene" uid="uid://iy1ga380wd8s" path="res://Game/Interactables/Scenes/Microphone.tscn" id="10_fvag4"]
 
 [sub_resource type="Gradient" id="Gradient_wygdx"]
 offsets = PackedFloat32Array(0, 0.40640393, 0.726601, 1)
@@ -131,3 +132,6 @@ parent_node = NodePath("../../Fuels")
 
 [node name="StaticBody3D" parent="Interactables" unique_id=314612405 instance=ExtResource("8_bah7m")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
+
+[node name="Microphone" parent="Interactables" unique_id=1972707368 instance=ExtResource("10_fvag4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1.5)

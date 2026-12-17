@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://iy1ga380wd8s"]
+
+[ext_resource type="Script" uid="uid://c6b4ttq5877f5" path="res://Game/Interactables/Scenes/Microphone.gd" id="1_ebx8u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ee7l0"]
+size = Vector3(0.2, 0.4, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fv4w7"]
+size = Vector3(0.2, 0.4, 0.2)
+
+[node name="Microphone" type="StaticBody3D" unique_id=1972707368 node_paths=PackedStringArray("visuals")]
+script = ExtResource("1_ebx8u")
+visuals = NodePath("MeshInstance3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=601410519]
+shape = SubResource("BoxShape3D_ee7l0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=497239329]
+mesh = SubResource("BoxMesh_fv4w7")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

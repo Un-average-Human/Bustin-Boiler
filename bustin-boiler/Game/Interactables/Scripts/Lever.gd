@@ -34,7 +34,7 @@ func _update_lever_limit() -> void:
 		current_max_rotation = max_rotation
 	else:
 		current_max_rotation = jammed_max_rotation
-		
+
 
 
 func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
