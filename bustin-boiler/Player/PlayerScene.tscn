@@ -15,6 +15,7 @@ transform = Transform3D(1, 0, 0, 0, 1.0000001, 2.9802322e-08, 0, -2.9802322e-08,
 current = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1683076996]
+visible = false
 
 [node name="LeftArea" type="ColorRect" parent="CanvasLayer" unique_id=1674734131]
 anchors_preset = -1
