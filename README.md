@@ -1,7 +1,7 @@
 # Bustin Boiler
 
 ## Wth is this
-Back at your Boring Job™︎ with a manager that doesn't care about safety at all. Push the boiler to and past its limits to reach Boring Boss™︎'s quota and get the hell out of there. YOU, yes, YOU are reliable for any damages to company property and will be fine 1000% of the property's value.
+Back at your Boring Job™︎ with a manager that doesn't care about safety at all. Push the boiler to and past its limits to reach Boring Boss™︎'s quota and get the hell out of there. YOU, yes, YOU are liable for any damages to company property and will be fined 1000% of the property's value.
 
 
 Get to boiling but try to not bust a nut or two haha (seriously, we can't really afford them anymore).
