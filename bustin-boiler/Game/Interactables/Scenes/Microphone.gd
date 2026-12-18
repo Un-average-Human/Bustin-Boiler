@@ -51,4 +51,6 @@ func _on_input_event(camera: Node, event: InputEvent, event_position: Vector3, n
 		SignalBus.lock_camera.emit(true)
 
 func _process(delta: float) -> void:
-	global_position.y = lerpf(global_position.y, target_pos.y, delta * smoothing)
+	var target_speed := (target_pos - global_position) * smoothing
+	current_speed = lerpf(current_speed, target_speed.y, delta * smoothing)
+	global_position.y += current_speed * delta
