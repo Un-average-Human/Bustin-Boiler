@@ -1,7 +1,7 @@
 extends Node
 
-signal lock_camera
-signal unlock_camera
+signal lock_camera(capture: bool)
+signal unlock_camera(capture: bool)
 
 signal lever_pulled
 

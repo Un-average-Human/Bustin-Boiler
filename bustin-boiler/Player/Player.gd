@@ -18,8 +18,15 @@ var target := Vector2.ZERO
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
 	
-	SignalBus.lock_camera.connect(func(): is_rot_locked = true)
-	SignalBus.unlock_camera.connect(func(): is_rot_locked = false)
+	SignalBus.lock_camera.connect(func(capture: bool = false):
+		is_rot_locked = true
+		if capture:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED))
+		
+	SignalBus.unlock_camera.connect(func(capture: bool = false):
+		is_rot_locked = false
+		if capture:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED))
 
 func _process(delta: float) -> void:
 	var dir: Vector2

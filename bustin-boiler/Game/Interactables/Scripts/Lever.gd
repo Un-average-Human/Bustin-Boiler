@@ -40,6 +40,7 @@ func _update_lever_limit() -> void:
 func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event.is_action_pressed("Interact"):
 		is_dragging = true
+		SignalBus.lock_camera.emit(true)
 
 
 
@@ -47,6 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("Interact"):
 		is_dragging = false
 		target_rotation = 0.0
+		SignalBus.unlock_camera.emit(true)
 	
 	if event is InputEventMouseMotion and is_dragging:
 		target_rotation = clamp(target_rotation + event.relative.y * sensitivity, 0.0, current_max_rotation)
