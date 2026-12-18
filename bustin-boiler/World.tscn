@@ -132,5 +132,9 @@ parent_node = NodePath("../../Fuels")
 [node name="StaticBody3D" parent="Interactables" unique_id=314612405 instance=ExtResource("8_bah7m")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
 
-[node name="Microphone" parent="Interactables" unique_id=1972707368 instance=ExtResource("10_fvag4")]
+[node name="Microphone" parent="Interactables" unique_id=1972707368 node_paths=PackedStringArray("rope_anchor_point") instance=ExtResource("10_fvag4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -1.5)
+rope_anchor_point = NodePath("../Marker3D")
+
+[node name="Marker3D" type="Marker3D" parent="Interactables" unique_id=489091966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.2, -1.5)

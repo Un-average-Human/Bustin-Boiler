@@ -63,4 +63,5 @@ func _process(delta: float) -> void:
 	current_speed = lerpf(current_speed, target_speed.y, delta * smoothing)
 	global_position.y += current_speed * delta
 	
-	rope.scale = start_rope_scale + (start_pos - global_position)
+	rope.scale.z = rope.global_position.distance_to(rope_anchor_point.global_position)
+	rope.look_at(rope_anchor_point.global_position, Vector3.FORWARD)

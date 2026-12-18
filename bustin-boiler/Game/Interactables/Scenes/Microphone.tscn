@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c6b4ttq5877f5" path="res://Game/Interactables/Scenes/Microphone.gd" id="1_ebx8u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ee7l0"]
-size = Vector3(0.2, 0.4, 0.2)
+size = Vector3(0.4, 0.6, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_fv4w7"]
 size = Vector3(0.2, 0.4, 0.2)
@@ -16,7 +16,7 @@ height = 1.0
 [node name="Microphone" type="StaticBody3D" unique_id=1972707368 node_paths=PackedStringArray("rope", "rope_anchor_point")]
 script = ExtResource("1_ebx8u")
 rope = NodePath("Rope")
-rope_anchor_point = NodePath("Marker3D")
+rope_anchor_point = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=601410519]
 shape = SubResource("BoxShape3D_ee7l0")
@@ -28,10 +28,7 @@ mesh = SubResource("BoxMesh_fv4w7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Rope" unique_id=1644213364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.1855694e-08, -0.5)
 mesh = SubResource("CylinderMesh_ebx8u")
-
-[node name="Marker3D" type="Marker3D" parent="." unique_id=1062093440]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
