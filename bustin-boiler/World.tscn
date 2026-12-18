@@ -33,7 +33,6 @@ ambient_light_color = Color(0.012121176, 0.10744833, 0.25310212, 1)
 tonemap_mode = 4
 tonemap_exposure = 1.35
 glow_enabled = true
-volumetric_fog_enabled = true
 adjustment_enabled = true
 adjustment_brightness = 1.1
 adjustment_saturation = 1.1

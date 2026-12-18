@@ -1,9 +1,14 @@
 extends StaticBody3D
 
+@export_group("Microphone")
 @export var tug_dist: float = 0.1
 @export var down_pos: float = -1.0
 @export var visuals: Node3D
 @export var smoothing: float = 12.0
+
+@export_group("Rope")
+@export var rope: Node3D
+@export var rope_anchor_point: Marker3D
 
 var start_pos: Vector3
 var target_pos: Vector3
@@ -15,11 +20,14 @@ var can_be_grabbed: bool = true
 var is_dragging: bool = false
 var is_down: bool = false
 
+var start_rope_scale: Vector3
+
 func _ready() -> void:
-	if visuals:
-		start_pos = global_position
-		rest_pos = start_pos
-		target_pos = start_pos
+	start_pos = global_position
+	rest_pos = start_pos
+	target_pos = start_pos
+	
+	start_rope_scale = rope.scale
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_released("Interact"):
@@ -54,3 +62,5 @@ func _process(delta: float) -> void:
 	var target_speed := (target_pos - global_position) * smoothing
 	current_speed = lerpf(current_speed, target_speed.y, delta * smoothing)
 	global_position.y += current_speed * delta
+	
+	rope.scale = start_rope_scale + (start_pos - global_position)
