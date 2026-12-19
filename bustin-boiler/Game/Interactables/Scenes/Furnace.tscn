@@ -16,10 +16,11 @@ height = 0.19999999
 size = Vector3(1.5, 1.3624268, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_o8xkl"]
-radius = 0.668
-height = 1.5
+radius = 0.625
+height = 1.25
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vug5b"]
+albedo_color = Color(1, 0.5019608, 0, 1)
 emission_enabled = true
 emission = Color(1, 0.5803922, 0, 1)
 emission_energy_multiplier = 2.5
@@ -191,10 +192,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8987415e-08, -1.3286589e-2
 light_color = Color(1, 0.58431375, 0, 1)
 light_energy = 1.25
 shadow_enabled = true
-shadow_caster_mask = 4294966274
+shadow_caster_mask = 4294966275
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TargetPoint" unique_id=1110555954]
-transform = Transform3D(1.0000001, 0, 1.7763568e-15, 1.6543612e-23, -4.371139e-08, 1, 0, -1.0000001, -4.3711395e-08, -1.1269003e-07, 0.025458213, -0.09612292)
+transform = Transform3D(1.0000001, 0, 1.7763568e-15, 1.6543612e-23, -4.371139e-08, 1, 0, -1.0000001, -4.3711395e-08, -1.1269003e-07, 0.025458205, -0.23935705)
+layers = 3
 mesh = SubResource("CapsuleMesh_o8xkl")
 surface_material_override/0 = SubResource("StandardMaterial3D_vug5b")
 

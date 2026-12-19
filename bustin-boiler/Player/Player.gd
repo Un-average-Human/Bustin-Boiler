@@ -7,7 +7,7 @@ extends Node3D
 @export var bottom_area: ColorRect
 
 @export var max_angle := Vector2(140, 30)
-@export var min_angle := Vector2(-140, -15)
+@export var min_angle := Vector2(-70, -15)
 @export var camera_speed := 150.0
 @export var smoothing := 20.0
 

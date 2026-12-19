@@ -32,6 +32,8 @@ ambient_light_source = 2
 ambient_light_color = Color(0.012121176, 0.10744833, 0.25310212, 1)
 tonemap_mode = 4
 tonemap_exposure = 1.35
+ssao_enabled = true
+sdfgi_read_sky_light = false
 glow_enabled = true
 volumetric_fog_enabled = true
 adjustment_enabled = true
@@ -117,7 +119,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
 
 [node name="WaterTank" parent="Interactables" unique_id=1271667483 instance=ExtResource("7_wygdx")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -2.3841858e-07, -1.5, 0)
+transform = Transform3D(0.9848077, 0, -0.17364824, 0, 1, 0, 0.17364824, 0, 0.9848077, -0.18376663, -1.5, -0.47536686)
 
 [node name="Boiler" parent="Interactables" unique_id=632263499 instance=ExtResource("6_p1v5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -4.4703484e-08)
