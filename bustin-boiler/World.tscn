@@ -33,6 +33,7 @@ ambient_light_color = Color(0.012121176, 0.10744833, 0.25310212, 1)
 tonemap_mode = 4
 tonemap_exposure = 1.35
 glow_enabled = true
+volumetric_fog_enabled = true
 adjustment_enabled = true
 adjustment_brightness = 1.1
 adjustment_saturation = 1.1
@@ -85,7 +86,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7746094, 0.9499998)
 shape = SubResource("BoxShape3D_fvag4")
 
 [node name="BoilerRoom" parent="World" unique_id=1472486835 instance=ExtResource("1_fv4w7")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -1.5, 0)
 
 [node name="OmniLight3D" type="SpotLight3D" parent="World" unique_id=639908584]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.015995383, 1.9723468, 0.07020807)
@@ -133,7 +134,7 @@ parent_node = NodePath("../../Fuels")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
 
 [node name="Microphone" parent="Interactables" unique_id=1972707368 node_paths=PackedStringArray("rope_anchor_point") instance=ExtResource("10_fvag4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -1.5)
+transform = Transform3D(-0.7071068, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, -0.7071068, 1, 1, -1.5)
 rope_anchor_point = NodePath("../Marker3D")
 
 [node name="Marker3D" type="Marker3D" parent="Interactables" unique_id=489091966]
